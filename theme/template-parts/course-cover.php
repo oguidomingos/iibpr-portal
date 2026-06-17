@@ -131,7 +131,7 @@ endif;
 
 	<div class="iibpr-cover__top">
 		<?php if ( $show_title ) : ?>
-			<img class="iibpr-cover__logo" src="<?php echo esc_url( $logo ); ?>" alt="IIBPR">
+			<img class="iibpr-cover__logo" src="<?php echo esc_url( $logo ); ?>" alt="IIBPR" style="height:26px;width:auto;max-width:none;">
 		<?php else : ?>
 			<span></span>
 		<?php endif; ?>
@@ -155,7 +155,7 @@ endif;
 		<?php endif; ?>
 	</div>
 	<?php else : ?>
-	<div class="iibpr-cover__center"><img src="<?php echo esc_url( $logo ); ?>" alt="IIBPR"></div>
+	<div class="iibpr-cover__center"><img src="<?php echo esc_url( $logo ); ?>" alt="IIBPR" style="height:clamp(40px,9vw,60px);width:auto;max-width:62%;"></div>
 	<?php endif; ?>
 
 	<div class="iibpr-cover__barline" aria-hidden="true"></div>

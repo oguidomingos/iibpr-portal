@@ -3,50 +3,53 @@
  * Template Part: Course Card
  * Used in course catalog and homepage featured courses.
  */
-$hours     = get_post_meta( get_the_ID(), '_iibpr_course_hours', true );
-$price     = get_post_meta( get_the_ID(), '_iibpr_course_price', true );
-$cta_url   = get_post_meta( get_the_ID(), '_iibpr_course_cta_url', true );
-$levels    = get_the_terms( get_the_ID(), 'nivel' );
+$hours      = get_post_meta( get_the_ID(), '_iibpr_course_hours', true );
+$price      = get_post_meta( get_the_ID(), '_iibpr_course_price', true );
+$cta_url    = get_post_meta( get_the_ID(), '_iibpr_course_cta_url', true );
+$format     = get_post_meta( get_the_ID(), '_iibpr_course_format', true );
+$start_date = get_post_meta( get_the_ID(), '_iibpr_course_start_date', true );
+$levels     = get_the_terms( get_the_ID(), 'nivel' );
 $modalities = get_the_terms( get_the_ID(), 'modalidade' );
-$areas     = get_the_terms( get_the_ID(), 'area' );
+$areas      = get_the_terms( get_the_ID(), 'area' );
 $level_name    = ( $levels && ! is_wp_error( $levels ) ) ? $levels[0]->name : '';
 $modality_name = ( $modalities && ! is_wp_error( $modalities ) ) ? $modalities[0]->name : '';
 $area_name     = ( $areas && ! is_wp_error( $areas ) ) ? $areas[0]->name : '';
+
+// Linha de data na capa: data de início (se houver) ou o formato como fallback.
+$cover_date = '';
+if ( $start_date ) {
+	$cover_date = function_exists( 'iibpr_date_pt' ) ? iibpr_date_pt( 'd M Y', strtotime( $start_date ) ) : $start_date;
+} elseif ( $format ) {
+	$cover_date = $format;
+}
 ?>
 <article class="course-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col"
          data-modality="<?php echo esc_attr( $modality_name ); ?>"
          data-level="<?php echo esc_attr( $level_name ); ?>"
          data-area="<?php echo esc_attr( $area_name ); ?>">
 
-	<!-- Branded cover (uniform 3:2 across all cards) -->
-	<div class="relative aspect-[3/2] overflow-hidden flex-shrink-0 course-card-media iibpr-cover-fill">
+	<!-- Branded cover (logo + título + data), 3:2 uniforme -->
+	<a href="<?php the_permalink(); ?>" class="block relative aspect-[3/2] overflow-hidden flex-shrink-0 course-card-media iibpr-cover-fill no-underline">
 		<?php
 		get_template_part(
 			'template-parts/course-cover',
 			null,
 			array(
-				'title'      => get_the_title(),
-				'level'      => $level_name,
-				'type'       => $modality_name,
-				'show_title' => false,
+				'title' => get_the_title(),
+				'level' => $level_name,
+				'type'  => $modality_name,
+				'date'  => $cover_date,
 			)
 		);
 		?>
-	</div>
+	</a>
 
 	<!-- Content section -->
 	<div class="p-5 flex flex-col flex-1">
 
-		<!-- Title -->
-		<h3 class="text-lg font-bold text-iibpr-charcoal mb-2 font-serif">
-			<a href="<?php the_permalink(); ?>" class="no-underline text-iibpr-charcoal hover:text-iibpr-green transition-colors">
-				<?php the_title(); ?>
-			</a>
-		</h3>
-
 		<!-- Excerpt -->
 		<?php if ( has_excerpt() ) : ?>
-		<p class="text-gray-500 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
+		<p class="text-gray-600 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
 		<?php endif; ?>
 
 		<!-- Area + carga horária (small, gray) -->

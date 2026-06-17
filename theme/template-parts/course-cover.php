@@ -26,6 +26,7 @@ $args = wp_parse_args( $args, array(
 	'kicker' => '',
 	'aspect' => '',  // '' = 3:2 card; 'hero' = wide short band
 	'show_title' => true, // false = banner mode (centered logo, no title) for cards
+	'date'  => '',  // linha de data/meta exibida sob o título
 ) );
 
 $title  = (string) $args['title'];
@@ -35,6 +36,7 @@ $photo  = (string) $args['photo'];
 $kicker = (string) $args['kicker'];
 $aspect = (string) $args['aspect'];
 $show_title = (bool) $args['show_title'];
+$date   = (string) $args['date'];
 
 if ( ! $title ) {
 	return;
@@ -100,9 +102,12 @@ if ( ! $iibpr_cover_css_done ) :
 		.iibpr-cover__kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
 			color:rgba(255,255,255,.82);margin-bottom:8px;}
 		.iibpr-cover__title{font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:800;
-			font-size:clamp(22px,3.2vw,32px);line-height:1.12;color:#fff;margin:0;
+			font-size:clamp(18px,2.3vw,26px);line-height:1.14;color:#fff;margin:0;
 			text-shadow:0 2px 14px rgba(0,0,0,.32);overflow-wrap:break-word;word-break:break-word;hyphens:auto;
-			display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+			display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+		.iibpr-cover__date{margin-top:10px;display:inline-flex;align-items:center;gap:7px;
+			font-size:13px;font-weight:600;color:#dff0c9;text-shadow:0 1px 8px rgba(0,0,0,.4);}
+		.iibpr-cover__date svg{width:15px;height:15px;flex:0 0 auto;opacity:.9;}
 		.iibpr-cover__barline{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:5;
 			background:linear-gradient(90deg,#6CB350 0%,#A6D16C 50%,#6CB350 100%);}
 	</style>
@@ -142,6 +147,12 @@ endif;
 			<div class="iibpr-cover__kicker"><?php echo esc_html( $kicker ); ?></div>
 		<?php endif; ?>
 		<h3 class="iibpr-cover__title"><?php echo esc_html( $title ); ?></h3>
+		<?php if ( $date ) : ?>
+		<div class="iibpr-cover__date">
+			<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+			<span><?php echo esc_html( $date ); ?></span>
+		</div>
+		<?php endif; ?>
 	</div>
 	<?php else : ?>
 	<div class="iibpr-cover__center"><img src="<?php echo esc_url( $logo ); ?>" alt="IIBPR"></div>

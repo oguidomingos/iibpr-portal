@@ -1,0 +1,276 @@
+/**
+ * IIBPR — Overrides estruturais consolidados na fonte
+ * -------------------------------------------------------------
+ * Regras que antes viviam no "Custom CSS" ao vivo e que devem ser
+ * PERMANENTES. Migradas para o tema para reduzir a dependencia do
+ * Custom CSS. As trocas de imagem por URL (content:url de
+ * /wp-content/uploads) permanecem no Custom CSS por enquanto.
+ *
+ * Mantemos !important em alguns pontos para vencer os <style> inline
+ * dos template-parts (hero.php, founders.php), exatamente como
+ * funcionava no snapshot ao vivo.
+ */
+
+:root { --iibpr-green-dark: #0a3a38; }
+
+/* ============================================================
+   HERO mobile: arte alta, TEXTO em cima / FOTO embaixo
+   (sem as trocas de imagem, que seguem no Custom CSS)
+   ============================================================ */
+@media (max-width: 768px) {
+	.hero-carousel,
+	.carousel-track { min-height: 720px !important; }
+
+	.carousel-slide {
+		min-height: 720px !important;
+		position: relative;
+		background: var(--iibpr-green-dark) !important;
+	}
+	.carousel-slide img[src*="hero-"] {
+		height: 100% !important;
+		min-height: 720px !important;
+		object-fit: cover !important;
+		object-position: center bottom !important;
+		z-index: 0 !important;
+	}
+	/* conteudo (titulo + sub + CTAs) ancorado no TOPO */
+	.carousel-slide > * { position: relative; z-index: 2; }
+	.carousel-slide [class*="items-center"] {
+		align-items: flex-start !important;
+		padding-top: 40px !important;
+	}
+	/* veu leve so no topo p/ legibilidade; base fica limpa */
+	.carousel-slide::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background: linear-gradient(180deg, rgba(10, 58, 56, .55) 0%, rgba(10, 58, 56, .15) 32%, rgba(10, 58, 56, 0) 55%);
+	}
+	/* cutouts (slides com recorte) tambem na base */
+	img.iibpr-hero-cut {
+		position: absolute !important;
+		bottom: 0 !important;
+		right: -24px !important;
+		left: auto !important;
+		top: auto !important;
+		max-height: 300px !important;
+		width: auto !important;
+		z-index: 1 !important;
+		opacity: .92 !important;
+	}
+	/* CTAs menores, lado a lado, sem cobrir o texto */
+	.carousel-slide .hero-cta-primary,
+	.carousel-slide .hero-cta-secondary {
+		padding: 10px 18px !important;
+		font-size: 14px !important;
+		width: auto !important;
+		display: inline-block !important;
+	}
+	.carousel-slide .flex.gap-4 {
+		flex-direction: row !important;
+		flex-wrap: wrap;
+		gap: 10px !important;
+		margin-top: 14px !important;
+	}
+	.hero-slide-title {
+		font-size: 26px !important;
+		line-height: 1.2 !important;
+		margin-bottom: 8px !important;
+	}
+	.hero-slide-subtitle {
+		font-size: 14px !important;
+		line-height: 1.45 !important;
+		margin-bottom: 4px !important;
+	}
+	/* setas do carrossel fora do mobile (cobrem CTAs; usa dots/swipe) */
+	.carousel-btn-prev,
+	.carousel-btn-next { display: none !important; }
+}
+
+/* ============================================================
+   FUNDADORES (home): fundo verde da marca;
+   desktop centralizado / mobile TEXTO acima, FOTO abaixo
+   ============================================================ */
+#fundadores.iibpr-founders,
+.iibpr-founders { background-color: #14432a !important; }
+
+.iibpr-founders__wrap { justify-content: center !important; }
+.iibpr-founders__cut { margin-inline: auto !important; }
+
+@media (max-width: 768px) {
+	.iibpr-founders__wrap {
+		flex-direction: column !important;
+		gap: 8px !important;
+		padding-top: 40px !important;
+	}
+	.iibpr-founders__cut {
+		order: 2 !important;
+		align-self: center !important;
+		height: 340px !important;
+		margin: 8px auto 0 !important;
+	}
+	.iibpr-founders__body {
+		order: 1 !important;
+		max-width: 100% !important;
+		padding-bottom: 8px;
+	}
+}
+
+/* ============================================================
+   MENU HAMBURGUER mobile: painel solido cobrindo o hero
+   ============================================================ */
+@media (max-width: 767px) {
+	#site-navigation.main-navigation.open,
+	#site-navigation.main-navigation {
+		background: #ffffff !important;
+		position: fixed !important;
+		top: 72px !important;
+		left: 0 !important;
+		right: 0 !important;
+		width: 100% !important;
+		max-height: calc(100vh - 72px) !important;
+		overflow-y: auto !important;
+		z-index: 60 !important;
+		box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+		padding: 18px 20px 28px !important;
+	}
+	#site-navigation #primary-menu { background: transparent !important; }
+	/* botao "Fale Conosco" no menu mobile: bem formado, nao esticado */
+	#site-navigation a[href*="wa.me"] {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 8px !important;
+		width: auto !important;
+		max-width: 92% !important;
+		margin: 8px auto !important;
+		padding: 12px 22px !important;
+		white-space: nowrap !important;
+		line-height: 1 !important;
+	}
+	#site-navigation a[href*="wa.me"] svg {
+		flex: 0 0 auto !important;
+		width: 18px !important;
+		height: 18px !important;
+	}
+}
+
+/* ============================================================
+   /psicomotricidade: icones/ajustes estruturais
+   (as trocas de imagem por icones seguem no Custom CSS)
+   ============================================================ */
+#prp-pilares img,
+#prp-areas img {
+	object-fit: contain !important;
+	background: #ffffff !important;
+	padding: 22px !important;
+}
+#prp-pilares .max-w-4xl,
+#prp-areas .max-w-4xl { max-width: 80rem !important; }
+
+/* ============================================================
+   Contraste dos botoes sobre foto / fundo claro
+   ============================================================ */
+a.btn-secondary[href*="/pesquisa"] {
+	color: var(--iibpr-green-dark) !important;
+	border-color: var(--iibpr-green-dark) !important;
+}
+a.btn-secondary[href*="/pesquisa"]:hover {
+	background: var(--iibpr-green-dark) !important;
+	color: #fff !important;
+}
+/* "Fale Conosco" outline sobre foto: contraste AA */
+#inscricao a[class*="border"] {
+	background: rgba(255, 255, 255, .16) !important;
+	border-color: #fff !important;
+	color: #fff !important;
+}
+
+/* ============================================================
+   BLOG single: navegacao prev/next + formulario de comentarios
+   ============================================================ */
+.single-post .post-navigation,
+.single .nav-links,
+.single .post-navigation {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+	border-top: 1px solid #e5e7eb;
+	padding-top: 24px;
+	margin-top: 32px;
+}
+.single .nav-links a,
+.single .post-navigation a {
+	display: block;
+	padding: 14px 18px;
+	border: 1px solid #d7e6d1;
+	border-radius: 14px;
+	color: var(--iibpr-green-dark) !important;
+	font-weight: 600;
+	text-decoration: none !important;
+	background: #f3f8f4;
+	transition: background-color .2s ease, box-shadow .2s ease;
+}
+.single .nav-links a:hover,
+.single .post-navigation a:hover {
+	background: #e7f1e4;
+	box-shadow: 0 2px 8px rgba(10, 58, 56, .1);
+}
+
+.single #comments,
+.single .comment-respond {
+	max-width: 720px;
+	margin: 32px auto 0;
+	padding: 24px;
+	background: #f8faf7;
+	border: 1px solid #e5f0e6;
+	border-radius: 16px;
+}
+.single #comments h2,
+.single #comments h3,
+.single .comment-respond h3 {
+	font-weight: 800;
+	color: #111827;
+	margin-bottom: 16px;
+}
+.single #comments textarea,
+.single #comments input[type="text"],
+.single #comments input[type="email"],
+.single #comments input[type="url"] {
+	width: 100% !important;
+	border: 1px solid #cfe0c9 !important;
+	border-radius: 10px !important;
+	padding: 10px 12px !important;
+	margin-bottom: 12px;
+	background: #fff;
+}
+.single #comments textarea:focus,
+.single #comments input:focus {
+	outline: none;
+	border-color: #6CB350 !important;
+	box-shadow: 0 0 0 3px rgba(108, 179, 80, .18);
+}
+.single #comments .comment-list,
+.single #comments ol.comment-list,
+.single #comments > ol {
+	list-style: none;
+	padding-left: 0;
+}
+.single #comments .submit,
+.single #comments #submit {
+	background: #6CB350 !important;
+	color: #fff !important;
+	border: 0 !important;
+	padding: 12px 26px !important;
+	border-radius: 999px !important;
+	font-weight: 700 !important;
+	cursor: pointer;
+	transition: background-color .2s ease, transform .2s ease;
+}
+.single #comments .submit:hover,
+.single #comments #submit:hover {
+	background: #5A9A42 !important;
+	transform: translateY(-1px);
+}

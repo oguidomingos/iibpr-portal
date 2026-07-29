@@ -85,7 +85,7 @@ function iibpr_customize_register( $wp_customize ) {
         1 => array(
             'image'     => '',
             'tagline'   => 'Onde há movimento, há vida em relação!',
-            'title'     => 'Formação em Psicomotricidade Relacional',
+            'title'     => 'Instituto Ítalo Brasileiro de Psicologia Relacional',
             'subtitle'  => 'Especialização de 420h em parceria com o IESB.',
             'desc'      => '',
             'cta_label' => 'Quero Garantir Minha Vaga',

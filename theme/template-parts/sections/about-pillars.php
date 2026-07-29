@@ -56,10 +56,21 @@ $mosaic_images = array(
 
 		<!-- 3 Pillars with photos -->
 		<div class="grid md:grid-cols-3 gap-8">
-			<?php for ( $i = 1; $i <= 3; $i++ ) :
+			<?php
+			$pillar_title_defaults = array(
+				1 => 'Psicomotricidade',
+				2 => 'Relacional',
+				3 => 'Psicodinâmica',
+			);
+			$pillar_text_defaults = array(
+				1 => 'O estudo do ser humano através do corpo em movimento, integrando aspectos motores, cognitivos e afetivos do desenvolvimento.',
+				2 => 'Somos seres de relação. O vínculo e a interação são vitais para o ajustamento socioemocional e a capacidade de autorregulação.',
+				3 => 'Conteúdos inconscientes, muitas vezes ligados à infância, podem ser elaborados de forma potente por meio da intervenção psicocorporal.',
+			);
+			for ( $i = 1; $i <= 3; $i++ ) :
 				$icon  = iibpr_get( "iibpr_pillar_{$i}_icon" );
-				$title = iibpr_get( "iibpr_pillar_{$i}_title" );
-				$text  = iibpr_get( "iibpr_pillar_{$i}_text" );
+				$title = iibpr_get( "iibpr_pillar_{$i}_title", $pillar_title_defaults[ $i ] );
+				$text  = iibpr_get( "iibpr_pillar_{$i}_text", $pillar_text_defaults[ $i ] );
 			?>
 			<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 fade-up fade-up-delay-<?php echo $i; ?>">
 				<div class="h-48 overflow-hidden">

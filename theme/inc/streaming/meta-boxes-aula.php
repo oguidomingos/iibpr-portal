@@ -57,8 +57,14 @@ function iibpr_aula_meta_box_cb( $post ) {
     echo '<input type="text" id="_iibpr_aula_duracao" name="_iibpr_aula_duracao" value="' . esc_attr( $duracao ) . '" class="regular-text" placeholder="Ex: 12:45">';
     echo '</td></tr>';
 
-    echo '<tr><th><label for="_iibpr_aula_material_url">Material de apoio (URL)</label></th><td>';
-    echo '<input type="url" id="_iibpr_aula_material_url" name="_iibpr_aula_material_url" value="' . esc_attr( $material ) . '" class="regular-text" placeholder="https://... (PDF, slides)">';
+    $materiais = get_post_meta( $post->ID, '_iibpr_aula_materiais', true );
+    echo '<tr><th><label for="_iibpr_aula_materiais">Materiais de apoio</label></th><td>';
+    echo '<textarea id="_iibpr_aula_materiais" name="_iibpr_aula_materiais" rows="4" class="large-text" placeholder="Apostila do módulo|https://.../apostila.pdf' . "\n" . 'Slides da aula|https://.../slides.pptx">' . esc_textarea( $materiais ) . '</textarea>';
+    echo '<p class="description">Um material por linha, no formato <code>Título|URL</code>. Envie os arquivos pela <a href="' . esc_url( admin_url( 'media-new.php' ) ) . '" target="_blank">Biblioteca de Mídia</a> e cole a URL aqui. Aceita PDF, DOCX, PPTX, XLSX, ZIP etc.</p>';
+    echo '</td></tr>';
+
+    echo '<tr><th><label for="_iibpr_aula_material_url">Material (URL única — legado)</label></th><td>';
+    echo '<input type="url" id="_iibpr_aula_material_url" name="_iibpr_aula_material_url" value="' . esc_attr( $material ) . '" class="regular-text" placeholder="https://... (use o campo acima de preferência)">';
     echo '</td></tr>';
 
     echo '<tr><th><label for="_iibpr_aula_free_preview">Prévia gratuita</label></th><td>';
@@ -90,6 +96,12 @@ function iibpr_curso_streaming_meta_box_cb( $post ) {
 
     echo '<tr><th><label for="_iibpr_course_hero_img">Imagem de destaque (hero)</label></th><td>';
     echo '<input type="url" id="_iibpr_course_hero_img" name="_iibpr_course_hero_img" value="' . esc_attr( $hero ) . '" class="regular-text" placeholder="https://... (1440x475)">';
+    echo '</td></tr>';
+
+    $materiais = get_post_meta( $post->ID, '_iibpr_course_materiais', true );
+    echo '<tr><th><label for="_iibpr_course_materiais">Materiais do curso</label></th><td>';
+    echo '<textarea id="_iibpr_course_materiais" name="_iibpr_course_materiais" rows="4" class="large-text" placeholder="Apostila completa|https://.../apostila.pdf' . "\n" . 'Cronograma|https://.../cronograma.docx">' . esc_textarea( $materiais ) . '</textarea>';
+    echo '<p class="description">Materiais gerais do curso (um por linha, <code>Título|URL</code>). Os materiais de cada aula são cadastrados na própria aula.</p>';
     echo '</td></tr>';
 
     echo '</table>';
@@ -141,6 +153,7 @@ function iibpr_save_streaming_meta( $post_id ) {
         update_post_meta( $post_id, '_iibpr_aula_bunny_video_id', isset( $_POST['_iibpr_aula_bunny_video_id'] ) ? sanitize_text_field( $_POST['_iibpr_aula_bunny_video_id'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_duracao', isset( $_POST['_iibpr_aula_duracao'] ) ? sanitize_text_field( $_POST['_iibpr_aula_duracao'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_material_url', isset( $_POST['_iibpr_aula_material_url'] ) ? esc_url_raw( $_POST['_iibpr_aula_material_url'] ) : '' );
+        update_post_meta( $post_id, '_iibpr_aula_materiais', isset( $_POST['_iibpr_aula_materiais'] ) ? sanitize_textarea_field( $_POST['_iibpr_aula_materiais'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_free_preview', isset( $_POST['_iibpr_aula_free_preview'] ) ? '1' : '0' );
     }
 
@@ -148,6 +161,7 @@ function iibpr_save_streaming_meta( $post_id ) {
         update_post_meta( $post_id, '_iibpr_course_is_streaming', isset( $_POST['_iibpr_course_is_streaming'] ) ? '1' : '0' );
         update_post_meta( $post_id, '_iibpr_course_wc_product_id', isset( $_POST['_iibpr_course_wc_product_id'] ) ? (int) $_POST['_iibpr_course_wc_product_id'] : 0 );
         update_post_meta( $post_id, '_iibpr_course_hero_img', isset( $_POST['_iibpr_course_hero_img'] ) ? esc_url_raw( $_POST['_iibpr_course_hero_img'] ) : '' );
+        update_post_meta( $post_id, '_iibpr_course_materiais', isset( $_POST['_iibpr_course_materiais'] ) ? sanitize_textarea_field( $_POST['_iibpr_course_materiais'] ) : '' );
     }
 }
 add_action( 'save_post', 'iibpr_save_streaming_meta' );

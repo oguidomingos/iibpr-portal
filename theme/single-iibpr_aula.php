@@ -75,10 +75,20 @@ get_header(); ?>
                     <?php if ( $next_id ) : ?>
                         <a href="<?php echo esc_url( get_permalink( $next_id ) ); ?>" id="iibpr-next-lesson" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-iibpr-green hover:bg-iibpr-green-dark no-underline text-white text-sm font-semibold transition-colors shadow-lg shadow-black/20">Próxima aula<?php iibpr_icon( 'chevron-right', 'w-4 h-4' ); ?></a>
                     <?php endif; ?>
-                    <?php if ( $material ) : ?>
-                        <a href="<?php echo esc_url( $material ); ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-700 hover:border-neutral-500 hover:bg-neutral-800/50 no-underline text-white text-sm font-medium transition-colors"><?php iibpr_icon( 'download', 'w-4 h-4' ); ?>Material de apoio</a>
-                    <?php endif; ?>
                 </div>
+
+                <?php
+                $lesson_materials = iibpr_get_lesson_materials( $aula_id );
+                if ( $lesson_materials ) : ?>
+                    <div class="mt-8">
+                        <?php
+                        get_template_part( 'template-parts/streaming/materials', null, array(
+                            'items' => $lesson_materials,
+                            'title' => 'Materiais desta aula',
+                        ) );
+                        ?>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
 

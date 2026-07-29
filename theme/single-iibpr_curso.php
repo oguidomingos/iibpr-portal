@@ -41,6 +41,13 @@ if ( '1' === get_post_meta( $pid, '_iibpr_course_is_streaming', true )
                 ) );
                 ?>
             <?php endforeach; endif; ?>
+
+            <?php
+            get_template_part( 'template-parts/streaming/materials', null, array(
+                'items' => iibpr_get_course_materials( $pid ),
+                'title' => 'Materiais do curso',
+            ) );
+            ?>
         </div>
     </main>
     <?php

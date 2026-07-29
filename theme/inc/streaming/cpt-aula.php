@@ -65,6 +65,7 @@ function iibpr_register_aula_rest_meta() {
         '_iibpr_aula_duracao'       => 'string',
         '_iibpr_aula_free_preview'  => 'string',
         '_iibpr_aula_material_url'  => 'string',
+        '_iibpr_aula_materiais'     => 'string',
     );
     foreach ( $aula_fields as $key => $type ) {
         register_post_meta( 'iibpr_aula', $key, array(
@@ -79,6 +80,7 @@ function iibpr_register_aula_rest_meta() {
         '_iibpr_course_wc_product_id' => 'integer',
         '_iibpr_course_hero_img'      => 'string',
         '_iibpr_course_is_streaming'  => 'string',
+        '_iibpr_course_materiais'     => 'string',
     );
     foreach ( $curso_stream_fields as $key => $type ) {
         register_post_meta( 'iibpr_curso', $key, array(

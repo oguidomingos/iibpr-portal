@@ -123,7 +123,9 @@ require __DIR__ . '/inc/streaming/access.php';
 require __DIR__ . '/inc/streaming/bunny.php';
 require __DIR__ . '/inc/streaming/progress.php';
 require __DIR__ . '/inc/streaming/meta-boxes-aula.php';
+require __DIR__ . '/inc/streaming/materials.php';
 require __DIR__ . '/inc/streaming/woocommerce.php';
+require __DIR__ . '/inc/streaming/checkout.php';
 
 /* --------------------------------------------------
    5. FLUSH REWRITE RULES ON THEME SWITCH

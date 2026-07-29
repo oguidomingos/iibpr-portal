@@ -924,13 +924,13 @@ function iibpr_customize_register( $wp_customize ) {
         'title' => 'Informações do Rodapé', 'panel' => 'iibpr_footer_panel',
     ) );
     $footer_fields = array(
-        'iibpr_footer_tagline'    => array( 'label' => 'Tagline do Rodapé',     'default' => 'Instituto Italo Brasileiro de Psicomotricidade Relacional. Onde há movimento, há vida em relação!', 'transport' => 'postMessage' ),
+        'iibpr_footer_tagline'    => array( 'label' => 'Tagline do Rodapé',     'default' => 'Instituto Ítalo Brasileiro de Psicologia Relacional. Onde há movimento, há vida em relação!', 'transport' => 'postMessage' ),
         'iibpr_footer_email'      => array( 'label' => 'Email',                 'default' => 'contato@institutoibpr.org.br', 'transport' => 'refresh' ),
         'iibpr_footer_whatsapp_br'=> array( 'label' => 'WhatsApp Brasil',       'default' => '+55 (61) 99157-2149', 'transport' => 'refresh' ),
         'iibpr_footer_whatsapp_pt'=> array( 'label' => 'WhatsApp Portugal',     'default' => '+351 913 126 662', 'transport' => 'refresh' ),
         'iibpr_footer_instagram'  => array( 'label' => 'URL Instagram',         'default' => 'https://instagram.com/iibpr_psicomotricidade', 'transport' => 'refresh' ),
         'iibpr_footer_facebook'   => array( 'label' => 'URL Facebook',          'default' => 'https://facebook.com/institutoibpr', 'transport' => 'refresh' ),
-        'iibpr_footer_copyright'  => array( 'label' => 'Texto Copyright',       'default' => '© ' . date('Y') . ' Instituto IIBPR. Todos os direitos reservados.', 'transport' => 'postMessage' ),
+        'iibpr_footer_copyright'  => array( 'label' => 'Texto Copyright',       'default' => '© ' . date('Y') . ' Instituto Ítalo Brasileiro de Psicologia Relacional. Todos os direitos reservados.', 'transport' => 'postMessage' ),
         'iibpr_newsletter_action' => array( 'label' => 'URL formulário newsletter', 'default' => '#', 'transport' => 'refresh' ),
     );
     foreach ( $footer_fields as $id => $args ) {

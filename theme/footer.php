@@ -8,7 +8,7 @@
 			<div>
 				<img src="<?php echo esc_url( get_template_directory_uri() . '/images/iibpr-logo-main.svg' ); ?>" alt="IIBPR" class="h-10 w-auto mb-3 brightness-0 invert">
 				<p class="text-sm leading-relaxed text-gray-400 mb-6 footer-tagline">
-					<?php echo wp_kses_post( iibpr_get( 'iibpr_footer_tagline', 'Instituto Italo Brasileiro de Psicomotricidade Relacional. Onde há movimento, há vida em relação!' ) ); ?>
+					<?php echo wp_kses_post( iibpr_get( 'iibpr_footer_tagline', 'Instituto Ítalo Brasileiro de Psicologia Relacional. Onde há movimento, há vida em relação!' ) ); ?>
 				</p>
 				<!-- Social -->
 				<div class="flex gap-4">
@@ -119,7 +119,7 @@
 		<!-- Footer bottom -->
 		<div class="border-t border-gray-600 py-6 px-4 text-center text-xs text-gray-500">
 			<div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-				<span class="footer-copyright"><?php echo wp_kses_post( iibpr_get( 'iibpr_footer_copyright', '&copy; ' . date('Y') . ' Instituto IIBPR. Todos os direitos reservados.' ) ); ?></span>
+				<span class="footer-copyright"><?php echo wp_kses_post( iibpr_get( 'iibpr_footer_copyright', '&copy; ' . date('Y') . ' Instituto Ítalo Brasileiro de Psicologia Relacional. Todos os direitos reservados.' ) ); ?></span>
 				<div class="flex gap-4">
 					<a href="<?php echo esc_url( site_url( '/politica-de-privacidade' ) ); ?>">Privacidade</a>
 					<a href="<?php echo esc_url( site_url( '/termos-de-uso' ) ); ?>">Termos de Uso</a>

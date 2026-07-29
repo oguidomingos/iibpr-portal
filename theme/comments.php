@@ -19,12 +19,12 @@ if ( post_password_required() ) {
 }
 ?>
 
-<div id="comments">
+<div id="comments" class="mt-8">
 
 	<?php
 	if ( have_comments() ) :
 		?>
-		<h2>
+		<h2 class="text-xl font-extrabold text-gray-900 mb-4">
 			<?php
 			$iibpr_main_comment_count = get_comments_number();
 			if ( '1' === $iibpr_main_comment_count ) {
@@ -50,7 +50,7 @@ if ( post_password_required() ) {
 
 		<?php the_comments_navigation(); ?>
 
-		<ol>
+		<ol class="comment-list space-y-6 list-none pl-0">
 			<?php
 			wp_list_comments(
 				array(

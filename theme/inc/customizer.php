@@ -925,7 +925,8 @@ function iibpr_customize_register( $wp_customize ) {
     ) );
     $footer_fields = array(
         'iibpr_footer_tagline'    => array( 'label' => 'Tagline do Rodapé',     'default' => 'Instituto Ítalo Brasileiro de Psicologia Relacional. Onde há movimento, há vida em relação!', 'transport' => 'postMessage' ),
-        'iibpr_footer_email'      => array( 'label' => 'Email',                 'default' => 'contato@institutoibpr.org.br', 'transport' => 'refresh' ),
+        'iibpr_footer_email'      => array( 'label' => 'Email',                 'default' => 'contato@institutoibpr.com.br', 'transport' => 'refresh' ),
+        'iibpr_footer_address'    => array( 'label' => 'Endereço',              'default' => 'Brasília · DF · Brasil', 'transport' => 'refresh' ),
         'iibpr_footer_whatsapp_br'=> array( 'label' => 'WhatsApp Brasil',       'default' => '+55 (61) 99157-2149', 'transport' => 'refresh' ),
         'iibpr_footer_whatsapp_pt'=> array( 'label' => 'WhatsApp Portugal',     'default' => '+351 913 126 662', 'transport' => 'refresh' ),
         'iibpr_footer_instagram'  => array( 'label' => 'URL Instagram',         'default' => 'https://instagram.com/iibpr_psicomotricidade', 'transport' => 'refresh' ),

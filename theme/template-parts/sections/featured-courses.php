@@ -59,7 +59,10 @@ $course_images = array(
 		</div>
 
 		<?php if ( $has_cpt_courses ) : ?>
-		<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+		<style>#cursos-destaque .iibpr-cover__title{font-size:clamp(14px,1.8vw,22px)!important;}
+		#cursos-destaque .iibpr-cover__content{padding:12px 16px 18px!important;}
+		#cursos-destaque .iibpr-cover__rule{margin-bottom:6px!important;}</style>
+		<div class="grid sm:grid-cols-2 gap-6">
 			<?php while ( $courses->have_posts() ) : $courses->the_post(); ?>
 				<?php get_template_part( 'template-parts/cards/course-card' ); ?>
 			<?php endwhile; wp_reset_postdata(); ?>

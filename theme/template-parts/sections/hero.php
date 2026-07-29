@@ -172,13 +172,13 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 						<div class="flex flex-col sm:flex-row gap-4 <?php echo $slide['desc'] ? '' : 'mt-8'; ?>">
 							<?php if ( $slide['cta_label'] ) : ?>
 							<a href="<?php echo esc_url( $slide['cta_url'] ); ?>"
-							   class="hero-cta-primary bg-white text-iibpr-green px-7 py-3 rounded-full text-base font-bold hover:bg-gray-100 shadow-2xl transition-all hover:-translate-y-1 text-center no-underline inline-block">
+							   class="hero-cta-primary bg-white text-iibpr-green px-8 py-3 rounded-full text-base font-bold hover:bg-gray-100 shadow-2xl transition-all hover:-translate-y-1 text-center no-underline inline-block">
 								<?php echo esc_html( $slide['cta_label'] ); ?>
 							</a>
 							<?php endif; ?>
 							<?php if ( $slide['sec_label'] ) : ?>
 							<a href="<?php echo esc_url( $slide['sec_url'] ); ?>"
-							   class="hero-cta-secondary border-2 border-white/70 text-white px-7 py-3 rounded-full text-base font-semibold hover:bg-white/10 transition-all text-center no-underline inline-block">
+							   class="hero-cta-secondary border-2 border-white/70 text-white px-8 py-3 rounded-full text-base font-semibold hover:bg-white/10 transition-all text-center no-underline inline-block">
 								<?php echo esc_html( $slide['sec_label'] ); ?>
 							</a>
 							<?php endif; ?>

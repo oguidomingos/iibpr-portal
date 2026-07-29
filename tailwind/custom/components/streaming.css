@@ -1,0 +1,151 @@
+/**
+ * Streaming / Members-area (Netflix-style) component styles.
+ * Utilities Tailwind can't express cleanly: scrollbar hiding, edge fade
+ * masks, row-hover arrow reveal, cinematic gradients.
+ */
+
+/* ── Base surface ── */
+.iibpr-stream {
+	--iibpr-stream-gap: clamp(2.5rem, 5vw, 4.5rem);
+	--iibpr-header-h: 72px;
+}
+
+/*
+ * Streaming pages bleed their dark surface up behind the translucent fixed
+ * header. The theme already reserves the header height with `main { padding-top }`,
+ * so templates must NOT add another -mt/pt pair on top of it — that pulled the
+ * player/billboard up underneath the header. This guard keeps the offset at
+ * exactly one header height no matter what.
+ */
+.iibpr-stream-page {
+	scroll-margin-top: var(--iibpr-header-h);
+}
+main.iibpr-stream-page {
+	padding-top: var(--iibpr-header-h);
+}
+
+.iibpr-stream-row + .iibpr-stream-row,
+.iibpr-stream-row + section,
+section + .iibpr-stream-row {
+	margin-top: 0;
+}
+
+/* ── Horizontal rows ── */
+.iibpr-row-track {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	scroll-snap-type: x proximity;
+	overscroll-behavior-x: contain;
+	/* Compensate the track's own inline padding so snapped cards land flush
+	   with the row title instead of tucked under the padding. */
+	scroll-padding-inline: 0.75rem;
+}
+.iibpr-row-track::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+.iibpr-row-viewport {
+	position: relative;
+}
+
+/* Edge fade mask so the last visible card tapers off instead of hard-cutting.
+   Only the RIGHT edge fades: the first card must align flush with the row title
+   and the page gutter, so masking the left edge would dim it. */
+.iibpr-row-edge-mask {
+	-webkit-mask-image: linear-gradient(
+		90deg,
+		#000 0,
+		#000 calc(100% - clamp(1rem, 3vw, 2.5rem)),
+		transparent 100%
+	);
+	mask-image: linear-gradient(
+		90deg,
+		#000 0,
+		#000 calc(100% - clamp(1rem, 3vw, 2.5rem)),
+		transparent 100%
+	);
+}
+
+/* Prev/next arrow buttons: understated, brighten on row hover. */
+.iibpr-row-arrow {
+	opacity: 0;
+	transform: scale(0.9);
+	transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+@media (hover: hover) {
+	.iibpr-stream-row:hover .iibpr-row-arrow {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@media (hover: none) {
+	.iibpr-row-arrow { opacity: 0.85; }
+}
+.iibpr-row-arrow:hover {
+	background-color: var(--color-iibpr-green, #6cb350);
+	color: #0a0a0a;
+}
+
+/* ── Cards ── */
+.iibpr-card {
+	--iibpr-card-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.35), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+.iibpr-card .iibpr-card-frame {
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, outline-color 0.3s ease;
+	outline: 1px solid rgb(255 255 255 / 0.06);
+	outline-offset: -1px;
+}
+.iibpr-card:hover .iibpr-card-frame,
+.iibpr-card:focus-visible .iibpr-card-frame {
+	box-shadow: var(--iibpr-card-shadow), 0 0 0 2px var(--color-iibpr-green, #6cb350);
+	outline-color: transparent;
+}
+
+.iibpr-progress-track {
+	background: rgb(255 255 255 / 0.14);
+}
+.iibpr-progress-fill {
+	background: linear-gradient(90deg, var(--color-iibpr-light, #a6d16c), var(--color-iibpr-green, #6cb350));
+}
+
+/* ── Billboard ── */
+.iibpr-billboard-title {
+	font-family: var(--font-display);
+	text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+}
+
+/* ── Buy banner ── */
+.iibpr-buy-banner {
+	background:
+		radial-gradient(120% 180% at 0% 0%, rgb(108 179 80 / 0.22) 0%, transparent 55%),
+		linear-gradient(115deg, #14171d 0%, #0a0a0a 55%, #0d1410 100%);
+	border-top: 1px solid rgb(255 255 255 / 0.06);
+	border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+.iibpr-price-chip {
+	background: rgb(166 209 108 / 0.12);
+	border: 1px solid rgb(166 209 108 / 0.35);
+	color: var(--color-iibpr-light, #a6d16c);
+}
+
+/* ── Player page ── */
+.iibpr-lesson-item {
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+	border: 1px solid transparent;
+}
+.iibpr-lesson-item.is-current {
+	border-color: rgb(108 179 80 / 0.4);
+}
+.iibpr-lesson-list {
+	scrollbar-width: thin;
+	scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+.iibpr-lesson-list::-webkit-scrollbar {
+	width: 6px;
+}
+.iibpr-lesson-list::-webkit-scrollbar-thumb {
+	background-color: rgb(255 255 255 / 0.18);
+	border-radius: 9999px;
+}

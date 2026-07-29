@@ -52,6 +52,28 @@ function iibpr_scripts() {
 
     // Script principal
     wp_enqueue_script( 'iibpr-app', get_template_directory_uri() . '/js/script.min.js', array(), '3.1.0', true );
+
+    // Streaming: só nas páginas da área de membros / player.
+    if ( is_singular( 'iibpr_aula' ) || is_singular( 'iibpr_curso' ) || is_page_template( 'page-aluno.php' ) ) {
+        wp_enqueue_script( 'iibpr-playerjs', 'https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js', array(), null, true );
+        wp_enqueue_script( 'iibpr-streaming', get_template_directory_uri() . '/js/streaming.min.js', array( 'iibpr-playerjs' ), '1.0.0', true );
+
+        $stream_cfg = array(
+            'restUrl'  => esc_url_raw( rest_url( 'iibpr/v1/progress' ) ),
+            'nonce'    => wp_create_nonce( 'wp_rest' ),
+            'courseId' => 0,
+            'aulaId'   => 0,
+            'resumeAt' => 0,
+        );
+        if ( is_singular( 'iibpr_aula' ) && is_user_logged_in() ) {
+            $aula_id  = get_queried_object_id();
+            $stream_cfg['aulaId']   = $aula_id;
+            $stream_cfg['courseId'] = (int) get_post_meta( $aula_id, '_iibpr_aula_curso_id', true );
+            $prog = iibpr_get_lesson_progress( get_current_user_id(), $aula_id );
+            $stream_cfg['resumeAt'] = isset( $prog['seconds'] ) ? (float) $prog['seconds'] : 0;
+        }
+        wp_localize_script( 'iibpr-streaming', 'iibprStream', $stream_cfg );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'iibpr_scripts' );
 
@@ -93,6 +115,15 @@ add_action( 'customize_preview_init', function() {
 require __DIR__ . '/inc/customizer.php';
 require __DIR__ . '/inc/cpt.php';
 require __DIR__ . '/inc/meta-boxes.php';
+
+// Streaming / Área de membros (Netflix)
+require __DIR__ . '/inc/streaming/icons.php';
+require __DIR__ . '/inc/streaming/cpt-aula.php';
+require __DIR__ . '/inc/streaming/access.php';
+require __DIR__ . '/inc/streaming/bunny.php';
+require __DIR__ . '/inc/streaming/progress.php';
+require __DIR__ . '/inc/streaming/meta-boxes-aula.php';
+require __DIR__ . '/inc/streaming/woocommerce.php';
 
 /* --------------------------------------------------
    5. FLUSH REWRITE RULES ON THEME SWITCH

@@ -4,7 +4,50 @@
  */
 get_header();
 
-$pid           = get_the_ID();
+$pid = get_the_ID();
+
+// --- Área de membros (streaming): se o curso tem aulas e o aluno tem acesso,
+// exibe a visão de temporadas/episódios no lugar da página de vendas. ---
+if ( '1' === get_post_meta( $pid, '_iibpr_course_is_streaming', true )
+     && is_user_logged_in()
+     && iibpr_user_has_course( get_current_user_id(), $pid ) ) {
+
+    $uid     = get_current_user_id();
+    $modules = iibpr_get_course_modules( $pid );
+    ?>
+    <main id="main" class="iibpr-stream iibpr-stream-page bg-neutral-950 text-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-6 md:pt-8">
+            <?php get_template_part( 'template-parts/streaming/nav', null, array( 'curso_id' => $pid ) ); ?>
+            <?php get_template_part( 'template-parts/streaming/hero-billboard', null, array( 'curso_id' => $pid ) ); ?>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-10 md:pt-14 pb-16 md:pb-24 space-y-10 md:space-y-14">
+            <?php if ( empty( $modules ) ) : ?>
+                <p class="text-neutral-400">As aulas deste curso ainda serão publicadas.</p>
+            <?php else : foreach ( $modules as $mod_name => $mod_lessons ) : ?>
+                <?php
+                $cards = '';
+                foreach ( $mod_lessons as $lesson ) {
+                    $prog = iibpr_get_lesson_progress( $uid, $lesson->ID );
+                    ob_start();
+                    get_template_part( 'template-parts/streaming/card-episode', null, array(
+                        'aula_id'  => $lesson->ID,
+                        'progress' => isset( $prog['pct'] ) ? (int) $prog['pct'] : 0,
+                    ) );
+                    $cards .= ob_get_clean();
+                }
+                get_template_part( 'template-parts/streaming/row', null, array(
+                    'title' => $mod_name,
+                    'cards' => $cards,
+                ) );
+                ?>
+            <?php endforeach; endif; ?>
+        </div>
+    </main>
+    <?php
+    get_footer();
+    return;
+}
+
 $hours         = get_post_meta( $pid, '_iibpr_course_hours', true );
 $price         = get_post_meta( $pid, '_iibpr_course_price', true );
 $cta_url       = get_post_meta( $pid, '_iibpr_course_cta_url', true );
@@ -72,6 +115,32 @@ if ( $start_date ) {
 ?>
 
 <main id="main" class="site-main">
+
+	<?php
+	// Banner de compra: curso de streaming que o visitante ainda não possui.
+	if ( '1' === get_post_meta( $pid, '_iibpr_course_is_streaming', true ) ) :
+		$buy_url    = function_exists( 'iibpr_course_buy_url' ) ? iibpr_course_buy_url( $pid ) : '';
+		$price_html = function_exists( 'iibpr_course_price_html' ) ? iibpr_course_price_html( $pid ) : '';
+		$denied     = isset( $_GET['acesso'] ) && 'negado' === $_GET['acesso'];
+		if ( $buy_url ) : ?>
+			<div class="iibpr-buy-banner text-white">
+				<div class="max-w-5xl mx-auto px-4 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+					<div class="text-center sm:text-left">
+						<?php if ( $denied ) : ?>
+							<p class="text-sm text-amber-300 mb-1.5 font-medium">Você ainda não tem acesso a este curso.</p>
+						<?php endif; ?>
+						<p class="font-semibold text-white/95">Assista a este curso na área de membros</p>
+						<?php if ( $price_html ) : ?>
+							<span class="iibpr-price-chip inline-flex items-center mt-2 px-3 py-1 rounded-full text-sm font-semibold"><?php echo wp_kses_post( $price_html ); ?></span>
+						<?php endif; ?>
+					</div>
+					<a href="<?php echo esc_url( $buy_url ); ?>" class="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-iibpr-green hover:bg-iibpr-green-dark text-white font-semibold no-underline whitespace-nowrap transition-colors shadow-lg shadow-black/20">
+						Comprar agora
+					</a>
+				</div>
+			</div>
+		<?php endif;
+	endif; ?>
 
 	<!-- ═══════════════════════════════════════
 	     HERO BANNER

@@ -10,7 +10,7 @@ $pid = get_the_ID();
 // exibe a visão de temporadas/episódios no lugar da página de vendas. ---
 if ( '1' === get_post_meta( $pid, '_iibpr_course_is_streaming', true )
      && is_user_logged_in()
-     && iibpr_user_has_course( get_current_user_id(), $pid ) ) {
+     && ( iibpr_user_has_course( get_current_user_id(), $pid ) || iibpr_course_has_free_preview( $pid ) ) ) {
 
     $uid     = get_current_user_id();
     $modules = iibpr_get_course_modules( $pid );

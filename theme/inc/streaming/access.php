@@ -87,6 +87,26 @@ function iibpr_revoke_course( $user_id, $curso_id ) {
     update_user_meta( $user_id, '_iibpr_enrolled_courses', $courses );
 }
 
+
+/**
+ * O curso tem ao menos uma aula de prévia gratuita?
+ *
+ * @param int $curso_id ID do curso.
+ * @return bool
+ */
+function iibpr_course_has_free_preview( $curso_id ) {
+    $ids = get_posts( array(
+        'post_type'   => 'iibpr_aula',
+        'numberposts' => 1,
+        'fields'      => 'ids',
+        'meta_query'  => array(
+            array( 'key' => '_iibpr_aula_curso_id', 'value' => (int) $curso_id ),
+            array( 'key' => '_iibpr_aula_free_preview', 'value' => '1' ),
+        ),
+    ) );
+    return ! empty( $ids );
+}
+
 /**
  * URL da página "Área do Aluno" (template page-aluno.php), independente do slug.
  *

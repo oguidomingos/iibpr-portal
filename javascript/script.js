@@ -7,6 +7,9 @@
  * Processed by esbuild → ../theme/js/script.min.js
  */
 
+/* Header hide-on-scroll (modulo separado, entra no mesmo bundle). */
+import './header-scroll.js';
+
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ── Mobile menu ── */

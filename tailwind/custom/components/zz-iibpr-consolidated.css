@@ -26,6 +26,26 @@
 }
 
 /* ============================================================
+   HEADER hide-on-scroll (classe aplicada por javascript/header-scroll.js)
+   .site-header ja e position:fixed; top:0 no tema.
+   ============================================================ */
+.site-header {
+	transition: transform .25s ease, box-shadow .3s ease, background-color .3s ease;
+	will-change: transform;
+}
+.site-header.header-hidden { transform: translateY(-100%); }
+
+/* com a admin bar, o header desce 32px; o translate continua valido */
+.admin-bar .site-header.header-hidden { transform: translateY(-100%); }
+
+/* nunca esconder com o menu mobile aberto (rede de seguranca no CSS) */
+.site-header:has(#site-navigation.open) { transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header { transition: none; }
+}
+
+/* ============================================================
    CAPAS E CARDS de cursos/eventos — tipografia maior e legivel
    ============================================================ */
 .iibpr-cover__title {

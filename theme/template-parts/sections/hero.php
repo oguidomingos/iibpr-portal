@@ -124,7 +124,7 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 	@media (max-width:768px){
 		.hero-carousel .carousel-track{align-items:stretch;}
 		.hero-carousel .carousel-slide{display:flex;flex-direction:column;
-			height:100vh;height:100svh;}
+			height:100vh;height:100svh;min-height:0 !important;background:#0a3a38;}
 		.iibpr-hero-slide{
 			display:flex !important;flex-direction:column;align-items:stretch !important;
 			flex:1 1 auto;height:100%;min-height:0 !important;
@@ -145,7 +145,8 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 		/* FOTO de fundo (hero-slide-N.jpg) vira bloco normal na metade inferior */
 		.hero-carousel .carousel-slide img:not(.iibpr-hero-cut){
 			position:relative !important;inset:auto !important;order:2;
-			flex:0 0 auto;width:100% !important;height:52vh !important;height:52svh !important;
+			flex:0 0 auto;width:100% !important;min-height:0 !important;
+			height:52vh !important;height:52svh !important;
 			object-fit:cover !important;object-position:center top !important;
 			opacity:1 !important;z-index:1;display:block;}
 

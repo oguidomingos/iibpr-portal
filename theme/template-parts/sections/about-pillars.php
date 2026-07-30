@@ -6,11 +6,17 @@ $about_image = iibpr_get( 'iibpr_about_image' );
 $default_img = get_template_directory_uri() . '/images/quem-somos.png';
 $img_base    = get_template_directory_uri() . '/images/';
 
-// Real action photos for each pillar
+// Icones dos 3 pilares — os MESMOS usados em /psicomotricidade.
+// Default aponta para os uploads ja publicados; sobrescrevivel no Customizer.
+$pillar_icon_defaults = array(
+	1 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-1-clean.png', // Psicomotricidade
+	2 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-2-clean.png', // Relacional
+	3 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-4-clean.png', // Psicodinamica
+);
 $pillar_images = array(
-	1 => iibpr_get( 'iibpr_pillar_1_image', $img_base . 'acao-movimento-1.jpg' ),
-	2 => iibpr_get( 'iibpr_pillar_2_image', $img_base . 'acao-grupo-2.jpg' ),
-	3 => iibpr_get( 'iibpr_pillar_3_image', $img_base . 'acao-formacao-1.jpg' ),
+	1 => iibpr_get( 'iibpr_pillar_1_image', $pillar_icon_defaults[1] ),
+	2 => iibpr_get( 'iibpr_pillar_2_image', $pillar_icon_defaults[2] ),
+	3 => iibpr_get( 'iibpr_pillar_3_image', $pillar_icon_defaults[3] ),
 );
 $mosaic_images = array(
 	1 => iibpr_get( 'iibpr_about_mosaic_image_1', $img_base . 'acao-movimento-2.jpg' ),
@@ -73,9 +79,9 @@ $mosaic_images = array(
 				$text  = iibpr_get( "iibpr_pillar_{$i}_text", $pillar_text_defaults[ $i ] );
 			?>
 			<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 fade-up fade-up-delay-<?php echo $i; ?>">
-				<div class="h-48 overflow-hidden">
+				<div class="h-48 overflow-hidden iibpr-pillar-icon-box">
 					<img src="<?php echo esc_url( $pillar_images[ $i ] ); ?>" alt="<?php echo esc_attr( $title ); ?>"
-					     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+					     class="iibpr-pillar-icon w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
 				</div>
 				<div class="p-6 border-t-4 border-iibpr-green">
 					<h3 class="text-xl font-bold text-gray-900 mb-3 pillar-<?php echo $i; ?>-title"><?php echo esc_html( $title ); ?></h3>

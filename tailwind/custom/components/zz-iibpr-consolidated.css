@@ -183,6 +183,35 @@
 }
 
 /* ============================================================
+   HOME — 3 pilares com icones (mesmos icones de /psicomotricidade)
+   ============================================================ */
+.iibpr-pillar-icon-box {
+	background: #ffffff;
+	padding: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.iibpr-pillar-icon {
+	object-fit: contain !important;
+	width: 100%;
+	height: 100%;
+}
+
+/* ============================================================
+   "PARA QUEM" — enquadramento do rosto (top-center) em todas as larguras
+   ============================================================ */
+#para-quem .relative.h-44 img,
+#para-quem .group img {
+	object-position: center top !important;
+}
+/* ajustes finos por card (1 Educadores, 2 Saude, 3 Estudantes, 4 Pesquisadores) */
+#para-quem .grid > *:nth-child(1) img { object-position: 50% 18% !important; }
+#para-quem .grid > *:nth-child(2) img { object-position: 50% 22% !important; }
+#para-quem .grid > *:nth-child(3) img { object-position: 50% 25% !important; }
+#para-quem .grid > *:nth-child(4) img { object-position: 50% 25% !important; }
+
+/* ============================================================
    MENU HAMBURGUER mobile: painel solido cobrindo o hero
    ============================================================ */
 @media (max-width: 767px) {

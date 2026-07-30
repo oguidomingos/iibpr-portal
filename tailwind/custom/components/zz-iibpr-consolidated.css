@@ -14,79 +14,15 @@
 :root { --iibpr-green-dark: #0a3a38; }
 
 /* ============================================================
-   HERO mobile: arte alta, TEXTO em cima / FOTO embaixo
-   (sem as trocas de imagem, que seguem no Custom CSS)
+   HERO mobile
+   O layout mobile do hero (100svh, texto em cima / foto embaixo)
+   vive agora no <style> inline de template-parts/sections/hero.php,
+   porque precisa vencer o Custom CSS ao vivo (head) na cascata.
+   Aqui ficam apenas as setas ocultas como rede de seguranca.
    ============================================================ */
 @media (max-width: 768px) {
-	.hero-carousel,
-	.carousel-track { min-height: 720px !important; }
-
-	.carousel-slide {
-		min-height: 720px !important;
-		position: relative;
-		background: var(--iibpr-green-dark) !important;
-	}
-	.carousel-slide img[src*="hero-"] {
-		height: 100% !important;
-		min-height: 720px !important;
-		object-fit: cover !important;
-		object-position: center bottom !important;
-		z-index: 0 !important;
-	}
-	/* conteudo (titulo + sub + CTAs) ancorado no TOPO */
-	.carousel-slide > * { position: relative; z-index: 2; }
-	.carousel-slide [class*="items-center"] {
-		align-items: flex-start !important;
-		padding-top: 40px !important;
-	}
-	/* veu leve so no topo p/ legibilidade; base fica limpa */
-	.carousel-slide::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		pointer-events: none;
-		background: linear-gradient(180deg, rgba(10, 58, 56, .55) 0%, rgba(10, 58, 56, .15) 32%, rgba(10, 58, 56, 0) 55%);
-	}
-	/* cutouts (slides com recorte) tambem na base */
-	img.iibpr-hero-cut {
-		position: absolute !important;
-		bottom: 0 !important;
-		right: -24px !important;
-		left: auto !important;
-		top: auto !important;
-		max-height: 300px !important;
-		width: auto !important;
-		z-index: 1 !important;
-		opacity: .92 !important;
-	}
-	/* CTAs menores, lado a lado, sem cobrir o texto */
-	.carousel-slide .hero-cta-primary,
-	.carousel-slide .hero-cta-secondary {
-		padding: 10px 18px !important;
-		font-size: 14px !important;
-		width: auto !important;
-		display: inline-block !important;
-	}
-	.carousel-slide .flex.gap-4 {
-		flex-direction: row !important;
-		flex-wrap: wrap;
-		gap: 10px !important;
-		margin-top: 14px !important;
-	}
-	.hero-slide-title {
-		font-size: 26px !important;
-		line-height: 1.2 !important;
-		margin-bottom: 8px !important;
-	}
-	.hero-slide-subtitle {
-		font-size: 14px !important;
-		line-height: 1.45 !important;
-		margin-bottom: 4px !important;
-	}
-	/* setas do carrossel fora do mobile (cobrem CTAs; usa dots/swipe) */
-	.carousel-btn-prev,
-	.carousel-btn-next { display: none !important; }
+	.hero-carousel .carousel-btn-prev,
+	.hero-carousel .carousel-btn-next { display: none !important; }
 }
 
 /* ============================================================

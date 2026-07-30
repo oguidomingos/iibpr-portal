@@ -19,7 +19,7 @@ if ( $date_start ) {
 // Linha de data na capa: data do evento (se houver) ou o tipo como fallback.
 $cover_date = $date_display ? $date_display : $event_type;
 ?>
-<article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+<article class="event-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col">
 
 	<!-- Branded cover (logo + título + data), 3:2 uniforme -->
 	<a href="<?php the_permalink(); ?>" class="block relative aspect-[3/2] overflow-hidden flex-shrink-0 iibpr-cover-fill no-underline">
@@ -47,7 +47,7 @@ $cover_date = $date_display ? $date_display : $event_type;
 		<?php endif; ?>
 
 		<?php if ( has_excerpt() ) : ?>
-		<p class="text-gray-600 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
+		<p class="iibpr-card-excerpt text-gray-600 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
 		<?php endif; ?>
 
 		<!-- CTA -->

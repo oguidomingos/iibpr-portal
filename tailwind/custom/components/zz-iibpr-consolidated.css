@@ -26,6 +26,30 @@
 }
 
 /* ============================================================
+   CAPAS E CARDS de cursos/eventos — tipografia maior e legivel
+   ============================================================ */
+.iibpr-cover__title {
+	font-size: clamp(17px, 1.7vw, 20px) !important;
+	line-height: 1.25 !important;
+}
+.iibpr-cover__date { font-size: 14px !important; line-height: 1.35 !important; }
+.iibpr-cover__kicker { font-size: 12.5px !important; }
+
+/* excerpt / descricao dos cards */
+.course-card p.text-gray-600,
+.event-card p.text-gray-600,
+.course-card .iibpr-card-excerpt,
+.event-card .iibpr-card-excerpt {
+	font-size: 15px !important;
+	line-height: 1.55 !important;
+}
+.course-card p.text-xs,
+.event-card p.text-sm {
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+}
+
+/* ============================================================
    AREA DO ALUNO — formulario de login (wp_login_form)
    ============================================================ */
 .iibpr-login-card {

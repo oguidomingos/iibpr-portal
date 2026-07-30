@@ -49,7 +49,7 @@ if ( $start_date ) {
 
 		<!-- Excerpt -->
 		<?php if ( has_excerpt() ) : ?>
-		<p class="text-gray-600 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
+		<p class="iibpr-card-excerpt text-gray-600 text-sm leading-relaxed flex-1"><?php echo esc_html( get_the_excerpt() ); ?></p>
 		<?php endif; ?>
 
 		<!-- Area + carga horária (small, gray) -->

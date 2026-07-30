@@ -102,12 +102,12 @@ if ( ! $iibpr_cover_css_done ) :
 		.iibpr-cover__kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
 			color:rgba(255,255,255,.82);margin-bottom:8px;}
 		.iibpr-cover__title{font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:800;
-			font-size:clamp(13px,1.5vw,20px);line-height:1.2;color:#fff;margin:0;
+			font-size:clamp(17px,1.7vw,20px);line-height:1.25;color:#fff;margin:0;
 			text-shadow:0 2px 14px rgba(0,0,0,.32);overflow-wrap:break-word;word-break:break-word;hyphens:auto;
 			display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 		.iibpr-cover__date{margin-top:10px;display:inline-flex;align-items:center;gap:7px;
-			font-size:13px;font-weight:600;color:#dff0c9;text-shadow:0 1px 8px rgba(0,0,0,.4);}
-		.iibpr-cover__date svg{width:15px;height:15px;flex:0 0 auto;opacity:.9;}
+			font-size:14px;font-weight:600;line-height:1.35;color:#dff0c9;text-shadow:0 1px 8px rgba(0,0,0,.4);}
+		.iibpr-cover__date svg{width:16px;height:16px;flex:0 0 auto;opacity:.9;}
 		.iibpr-cover__barline{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:5;
 			background:linear-gradient(90deg,#6CB350 0%,#A6D16C 50%,#6CB350 100%);}
 	</style>

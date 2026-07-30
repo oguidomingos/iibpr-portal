@@ -59,7 +59,7 @@ $course_images = array(
 		</div>
 
 		<?php if ( $has_cpt_courses ) : ?>
-		<style>#cursos-destaque .iibpr-cover__title{font-size:clamp(14px,1.8vw,22px)!important;}
+		<style>#cursos-destaque .iibpr-cover__title{font-size:clamp(18px,2vw,24px)!important;}
 		#cursos-destaque .iibpr-cover__content{padding:12px 16px 18px!important;}
 		#cursos-destaque .iibpr-cover__rule{margin-bottom:6px!important;}</style>
 		<div class="grid sm:grid-cols-2 gap-6">

@@ -26,6 +26,90 @@
 }
 
 /* ============================================================
+   AREA DO ALUNO — formulario de login (wp_login_form)
+   ============================================================ */
+.iibpr-login-card {
+	background: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(10, 58, 56, .10), 0 2px 6px rgba(10, 58, 56, .06);
+	border: 1px solid #eef4ec;
+}
+.iibpr-login-card .login-username,
+.iibpr-login-card .login-password { margin-bottom: 16px; }
+
+.iibpr-login-card label {
+	display: block;
+	font-weight: 600;
+	font-size: 14px;
+	color: #22321f;
+	margin-bottom: 6px;
+}
+.iibpr-login-card input[type="text"],
+.iibpr-login-card input[type="email"],
+.iibpr-login-card input[type="password"],
+.iibpr-login-card #user_login,
+.iibpr-login-card #user_pass {
+	width: 100%;
+	display: block;
+	border: 1px solid #cfe0c9;
+	border-radius: 12px;
+	padding: 12px 14px;
+	font-size: 16px; /* evita zoom no iOS */
+	line-height: 1.35;
+	background: #fff;
+	color: #1f2937;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.iibpr-login-card input[type="text"]:focus,
+.iibpr-login-card input[type="email"]:focus,
+.iibpr-login-card input[type="password"]:focus,
+.iibpr-login-card #user_login:focus,
+.iibpr-login-card #user_pass:focus {
+	outline: none;
+	border-color: #6CB350;
+	box-shadow: 0 0 0 3px rgba(108, 179, 80, .22);
+}
+.iibpr-login-card .login-remember label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+	color: #4b5563;
+	margin: 4px 0 18px;
+}
+.iibpr-login-card .login-remember input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	accent-color: #6CB350;
+}
+.iibpr-login-card .login-submit { margin: 0; }
+.iibpr-login-card #wp-submit {
+	background: #6CB350;
+	color: #fff;
+	border: 0;
+	border-radius: 999px;
+	padding: 13px 30px;
+	font-weight: 700;
+	font-size: 15px;
+	cursor: pointer;
+	transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+	box-shadow: 0 4px 14px rgba(108, 179, 80, .3);
+}
+.iibpr-login-card #wp-submit:hover,
+.iibpr-login-card #wp-submit:focus {
+	background: var(--iibpr-green-dark);
+	color: #fff;
+	transform: translateY(-1px);
+	box-shadow: 0 6px 18px rgba(10, 58, 56, .28);
+}
+.iibpr-login-card .iibpr-login-lost a { font-weight: 600; }
+
+@media (max-width: 640px) {
+	.iibpr-login-card { padding: 24px 20px; }
+	.iibpr-login-card #wp-submit { width: 100%; display: block; }
+}
+
+/* ============================================================
    FUNDADORES (home): fundo verde da marca;
    desktop centralizado / mobile TEXTO acima, FOTO abaixo
    ============================================================ */

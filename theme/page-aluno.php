@@ -21,7 +21,7 @@ get_header(); ?>
 	<section class="section-padding bg-warm-white">
 		<div class="max-w-lg mx-auto">
 			<!-- Login Form -->
-			<div class="card-hover p-8 fade-up">
+			<div class="iibpr-login-card card-hover p-8 fade-up">
 				<h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Entrar</h2>
 
 				<?php
@@ -34,7 +34,7 @@ get_header(); ?>
 				) );
 				?>
 
-				<div class="text-center mt-6 text-sm text-gray-500">
+				<div class="iibpr-login-lost text-center mt-6 text-sm text-gray-500">
 					<a href="<?php echo esc_url( wp_lostpassword_url( get_permalink() ) ); ?>" class="text-iibpr-green no-underline hover:text-iibpr-green-dark">
 						Esqueceu a senha?
 					</a>

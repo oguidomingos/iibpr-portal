@@ -51,7 +51,7 @@ function iibpr_scripts() {
     wp_enqueue_style( 'iibpr-style', get_stylesheet_uri(), array( 'iibpr-tailwind' ), filemtime( get_stylesheet_directory() . '/style.css' ) );
 
     // Script principal
-    wp_enqueue_script( 'iibpr-app', get_template_directory_uri() . '/js/script.min.js', array(), '3.1.0', true );
+    wp_enqueue_script( 'iibpr-app', get_template_directory_uri() . '/js/script.min.js', array(), '3.2.0', true );
 
     // Streaming: só nas páginas da área de membros / player.
     if ( is_singular( 'iibpr_aula' ) || is_singular( 'iibpr_curso' ) || is_page_template( 'page-aluno.php' ) ) {

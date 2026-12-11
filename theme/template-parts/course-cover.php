@@ -96,9 +96,16 @@ if ( ! $iibpr_cover_css_done ) :
 		.iibpr-cover--b .iibpr-cover__title{right:7cqw}
 		.iibpr-cover__center{inset:0;z-index:5;display:flex;align-items:center;justify-content:center}
 		.iibpr-cover__center img{height:14cqw;width:auto;filter:brightness(0) invert(1);opacity:.95}
-		/* faixa larga (hero da página do curso): reorganiza p/ não cortar */
-		.iibpr-cover--hero.iibpr-cover--c .iibpr-cover__title{font-size:4.2cqw;width:50cqw;bottom:auto;top:30%}
-		.iibpr-cover--hero .iibpr-cover__pessoa{height:96%;right:6cqw}
+		/* faixa larga (hero da página do curso): unidades fixas, pois cqw de um banner de 1440px estoura */
+		.iibpr-cover--hero{container-type:normal;padding-top:72px}
+		.iibpr-cover--hero .iibpr-cover__logo{left:max(24px,calc((100% - 1024px)/2));top:104px;height:30px}
+		.iibpr-cover--hero .iibpr-cover__title{left:max(24px,calc((100% - 1024px)/2));bottom:auto;top:152px;width:min(560px,56%);
+			font-size:clamp(26px,3.2vw,40px);-webkit-line-clamp:3}
+		.iibpr-cover--hero .iibpr-cover__date{left:max(24px,calc((100% - 1024px)/2));bottom:auto;top:auto;
+			bottom:68px;font-size:15px;max-width:none}
+		.iibpr-cover--hero .iibpr-cover__tag{left:max(24px,calc((100% - 1024px)/2));bottom:28px;font-size:14px;padding:6px 16px;max-width:none}
+		.iibpr-cover--hero .iibpr-cover__pessoa{height:calc(100% - 72px);right:max(24px,calc((100% - 1024px)/2));bottom:0;max-width:none;width:auto}
+		.iibpr-cover--hero.iibpr-cover--b .iibpr-cover__title{right:auto}
 	</style>
 	<?php
 endif;

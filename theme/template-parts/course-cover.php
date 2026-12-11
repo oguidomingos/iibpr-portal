@@ -1,162 +1,125 @@
 <?php
 /**
- * Template Part: Course Cover — Branded cover for courses/events.
+ * Template Part: Capa IIBPR — dois modelos aprovados, 3:2 (600x400).
  *
- * Cohesive IIBPR cover model: organic green gradient + texture + concentric-ring
- * "movement" motif (Playfair Display title). Works as a graphic cover (no photo)
- * or as a photo cover (pass 'photo' => URL) with the brand gradient overlay.
+ * Modelo C (cursos, eventos, produtos): pessoa recortada à direita sobre a capa-base verde.
+ * Modelo B (posts e geral): foto inteira sobre fundo desfocado da própria foto + véu verde.
  *
- * Usage:
+ * O editor só preenche texto. A capa se escolhe sozinha:
+ *   - 'pessoa' (código do recorte, ex. 2819 ou URL)  -> modelo C
+ *   - 'photo'  (URL da imagem destacada)              -> modelo B
+ *   - nenhum dos dois                                 -> modelo C com a capa-base limpa
+ *
+ * Uso:
  * get_template_part( 'template-parts/course-cover', null, array(
- *     'title' => get_the_title(),
- *     'level' => 'Básico',   // optional
- *     'type'  => 'Online',    // optional
- *     'photo' => $url,        // optional — switches to photo mode
- *     'kicker'=> 'Formação',  // optional eyebrow
+ *     'title'  => get_the_title(),
+ *     'type'   => 'Online',          // etiqueta (modalidade / tipo)
+ *     'level'  => 'Pós-Graduação',   // opcional, entra na etiqueta
+ *     'date'   => '12 Mar 2027',     // opcional, linha acima da etiqueta
+ *     'photo'  => $url,              // opcional -> modelo B
+ *     'pessoa' => '2819',            // opcional -> modelo C
  * ) );
  *
  * @package iibpr_main
  */
 
 $args = wp_parse_args( $args, array(
-	'title'  => '',
-	'level'  => '',
-	'type'   => '',
-	'photo'  => '',
-	'kicker' => '',
-	'aspect' => '',  // '' = 3:2 card; 'hero' = wide short band
-	'show_title' => true, // false = banner mode (centered logo, no title) for cards
-	'date'  => '',  // linha de data/meta exibida sob o título
+	'title'      => '',
+	'level'      => '',
+	'type'       => '',
+	'photo'      => '',
+	'pessoa'     => '',
+	'kicker'     => '',
+	'aspect'     => '',     // '' = card 3:2 ; 'hero' = faixa larga (página do curso)
+	'show_title' => true,   // false = só logo centralizado
+	'date'       => '',
 ) );
 
-$title  = (string) $args['title'];
-$level  = (string) $args['level'];
-$type   = (string) $args['type'];
-$photo  = (string) $args['photo'];
-$kicker = (string) $args['kicker'];
-$aspect = (string) $args['aspect'];
+$title      = (string) $args['title'];
+$level      = (string) $args['level'];
+$type       = (string) $args['type'];
+$photo      = (string) $args['photo'];
+$pessoa     = (string) $args['pessoa'];
+$aspect     = (string) $args['aspect'];
 $show_title = (bool) $args['show_title'];
-$date   = (string) $args['date'];
+$date       = (string) $args['date'];
 
 if ( ! $title ) {
 	return;
 }
 
-$img_base = get_template_directory_uri() . '/images/';
-$texture  = $img_base . 'brand/texture-1.png';   // IIBPR monogram pattern
-$wave     = $img_base . 'brand/line-white.png';  // brand movement wave
-$logo     = $img_base . 'iibpr-logo.svg';        // brand logo (rendered white via CSS)
+$capas = get_template_directory_uri() . '/images/capas/';
+$logo  = get_template_directory_uri() . '/images/iibpr-logo.svg';
 
-// Print the cover CSS only once per request.
+// Recorte: aceita URL completa ou o código (arquivo pessoa-CODIGO.webp). Sem escolha, alterna de forma estável pelo título.
+if ( $pessoa && 0 === strpos( $pessoa, 'http' ) ) {
+	$pessoa_url = $pessoa;
+} else {
+	$codigos = function_exists( 'iibpr_capa_recortes' ) ? iibpr_capa_recortes() : array( '2819' );
+	if ( ! $pessoa || ! in_array( $pessoa, $codigos, true ) ) {
+		$pessoa = $codigos[ abs( crc32( $title ) ) % count( $codigos ) ];
+	}
+	$pessoa_url = $capas . 'pessoa-' . $pessoa . '.webp';
+}
+
+$modelo = $photo ? 'b' : 'c';
+$etiqueta = trim( $level . ( ( $level && $type ) ? ' · ' : '' ) . $type );
+
+// CSS uma vez por request. Tudo em cqw: a capa escala igual em card, hero e mobile.
 static $iibpr_cover_css_done = false;
 if ( ! $iibpr_cover_css_done ) :
 	$iibpr_cover_css_done = true;
 	?>
 	<style id="iibpr-cover-styles">
-		.iibpr-cover{position:relative;width:100%;height:100%;min-height:0;aspect-ratio:3/2;
-			overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
-			color:#fff;isolation:isolate;border-radius:inherit;
+		.iibpr-cover{position:relative;width:100%;height:100%;aspect-ratio:3/2;overflow:hidden;color:#fff;
+			isolation:isolate;border-radius:inherit;container-type:inline-size;background:#2f8a3f;
 			font-family:"Inter",ui-sans-serif,system-ui,sans-serif;}
-		/* media box: guaranteed 3:2 (não depende da classe Tailwind aspect-[3/2]) */
+		.iibpr-cover>*{position:absolute}
 		.iibpr-cover-fill{aspect-ratio:3/2;width:100%;overflow:hidden;}
 		.iibpr-cover-fill .iibpr-cover{height:100%;aspect-ratio:auto;}
-		/* hero band: wide and short (single course/event page) */
 		.iibpr-cover--hero{aspect-ratio:auto;height:auto;min-height:clamp(300px,38vh,420px);}
-		/* base: diagonal organic gradient charcoal -> greens */
-		.iibpr-cover__bg{position:absolute;inset:0;z-index:0;
-			background:linear-gradient(135deg,#404856 0%,#3f5a35 42%,#5A9A42 74%,#6CB350 100%);}
-		/* soft radial glow upper-left for depth */
-		.iibpr-cover__glow{position:absolute;inset:0;z-index:1;
-			background:radial-gradient(120% 90% at 12% 8%,rgba(166,209,108,.38),transparent 55%);}
-		/* paper/organic texture */
-		.iibpr-cover__texture{position:absolute;inset:0;z-index:2;mix-blend-mode:soft-light;
-			opacity:.14;background-size:380px auto;background-position:center;background-repeat:repeat;}
-		/* brand wave — "movimento em relação" */
-		.iibpr-cover__wave{position:absolute;z-index:2;left:-30px;right:-30px;bottom:74px;height:96px;
-			opacity:.5;background-repeat:no-repeat;background-size:contain;background-position:center;
-			pointer-events:none;}
-		/* photo mode */
-		.iibpr-cover__photo{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;}
-		.iibpr-cover__photo-overlay{position:absolute;inset:0;z-index:2;
-			background:linear-gradient(135deg,rgba(64,72,86,.88) 0%,rgba(58,90,42,.82) 100%);}
-		/* legibility scrim at bottom */
-		.iibpr-cover__scrim{position:absolute;inset:0;z-index:3;
-			background:linear-gradient(to top,rgba(34,40,32,.55) 0%,transparent 55%);}
-		/* top row */
-		.iibpr-cover__top{position:absolute;top:20px;left:22px;right:22px;z-index:5;
-			display:flex;align-items:center;justify-content:space-between;gap:10px;}
-		.iibpr-cover__brand{font-weight:800;letter-spacing:.3em;font-size:13px;color:rgba(255,255,255,.95);
-			flex:0 0 auto;}
-		/* brand logo (white) */
-		.iibpr-cover__logo{height:24px;width:auto;flex:0 0 auto;filter:brightness(0) invert(1);opacity:.95;}
-		/* banner mode: centered logo, no title */
-		.iibpr-cover__center{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:18px;}
-		.iibpr-cover__center img{height:clamp(40px,9vw,64px);width:auto;max-width:62%;filter:brightness(0) invert(1);opacity:.95;
-			filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35));}
-		.iibpr-cover__badge{background:#A6D16C;color:#2b3320;font-weight:700;font-size:11px;
-			letter-spacing:.02em;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:0 1 auto;
-			max-width:64%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 10px rgba(0,0,0,.18);}
-		/* content */
-		.iibpr-cover__content{position:relative;z-index:5;padding:14px 18px 20px;}
-		.iibpr-cover__rule{width:36px;height:3px;border-radius:2px;background:#A6D16C;margin-bottom:8px;}
-		.iibpr-cover__kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-			color:rgba(255,255,255,.82);margin-bottom:8px;}
-		.iibpr-cover__title{font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:800;
-			font-size:clamp(17px,1.7vw,20px);line-height:1.25;color:#fff;margin:0;
-			text-shadow:0 2px 14px rgba(0,0,0,.32);overflow-wrap:break-word;word-break:break-word;hyphens:auto;
-			display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-		.iibpr-cover__date{margin-top:10px;display:inline-flex;align-items:center;gap:7px;
-			font-size:14px;font-weight:600;line-height:1.35;color:#dff0c9;text-shadow:0 1px 8px rgba(0,0,0,.4);}
-		.iibpr-cover__date svg{width:16px;height:16px;flex:0 0 auto;opacity:.9;}
-		.iibpr-cover__barline{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:5;
-			background:linear-gradient(90deg,#6CB350 0%,#A6D16C 50%,#6CB350 100%);}
+		.iibpr-cover__logo{left:7cqw;top:6.5cqw;height:5.4cqw;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.95;z-index:6}
+		.iibpr-cover__title{left:7cqw;bottom:21cqw;margin:0;z-index:6;font-family:"Playfair Display",ui-serif,Georgia,serif;
+			font-weight:600;font-size:6.4cqw;line-height:1.1;color:#fff;overflow-wrap:break-word;hyphens:auto;
+			display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.18)}
+		.iibpr-cover__date{left:7cqw;max-width:49cqw;white-space:nowrap;bottom:14.5cqw;z-index:6;font-size:3.1cqw;font-weight:500;opacity:.95;line-height:1}
+		.iibpr-cover__tag{left:7cqw;bottom:6.5cqw;z-index:6;font-size:3cqw;font-weight:500;line-height:1;background:rgba(255,255,255,.2);
+			padding:.9cqw 2.6cqw;border-radius:99px;max-width:60cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+		/* Modelo C */
+		.iibpr-cover--c{background:#2f8a3f url('<?php echo esc_url( $capas . 'capa-base.jpg' ); ?>') center/cover}
+		.iibpr-cover--c .iibpr-cover__title{width:49cqw;font-size:6cqw}
+		.iibpr-cover__pessoa{right:3cqw;bottom:0;height:90%;width:auto;max-width:42cqw;object-fit:contain;object-position:bottom right;z-index:3}
+		/* Modelo B */
+		.iibpr-cover__bg{inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) saturate(1.1);z-index:1}
+		.iibpr-cover__fg{top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;z-index:2}
+		.iibpr-cover__veu{inset:0;z-index:4;background:linear-gradient(to top,rgba(14,80,34,.96) 0%,rgba(30,120,48,.62) 48%,rgba(30,120,48,.10) 100%)}
+		.iibpr-cover--b .iibpr-cover__title{right:7cqw}
+		.iibpr-cover__center{inset:0;z-index:5;display:flex;align-items:center;justify-content:center}
+		.iibpr-cover__center img{height:14cqw;width:auto;filter:brightness(0) invert(1);opacity:.95}
+		/* faixa larga (hero da página do curso): reorganiza p/ não cortar */
+		.iibpr-cover--hero.iibpr-cover--c .iibpr-cover__title{font-size:4.2cqw;width:50cqw;bottom:auto;top:30%}
+		.iibpr-cover--hero .iibpr-cover__pessoa{height:96%;right:6cqw}
 	</style>
 	<?php
 endif;
 ?>
 
-<div class="iibpr-cover<?php echo 'hero' === $aspect ? ' iibpr-cover--hero' : ''; ?>" role="img" aria-label="<?php echo esc_attr( $title ); ?>">
+<div class="iibpr-cover iibpr-cover--<?php echo esc_attr( $modelo ); ?><?php echo 'hero' === $aspect ? ' iibpr-cover--hero' : ''; ?>" role="img" aria-label="<?php echo esc_attr( $title ); ?>">
 
-	<?php if ( $photo ) : ?>
-		<div class="iibpr-cover__photo" style="background-image:url('<?php echo esc_url( $photo ); ?>');"></div>
-		<div class="iibpr-cover__photo-overlay"></div>
-	<?php else : ?>
-		<div class="iibpr-cover__bg"></div>
-		<div class="iibpr-cover__glow"></div>
-		<div class="iibpr-cover__texture" style="background-image:url('<?php echo esc_url( $texture ); ?>');"></div>
-		<div class="iibpr-cover__wave" style="background-image:url('<?php echo esc_url( $wave ); ?>');" aria-hidden="true"></div>
+	<?php if ( 'b' === $modelo ) : ?>
+		<img class="iibpr-cover__bg" src="<?php echo esc_url( $photo ); ?>" alt="" loading="lazy" decoding="async" aria-hidden="true">
+		<img class="iibpr-cover__fg" src="<?php echo esc_url( $photo ); ?>" alt="" loading="lazy" decoding="async">
+		<div class="iibpr-cover__veu"></div>
+	<?php elseif ( $show_title ) : ?>
+		<img class="iibpr-cover__pessoa" src="<?php echo esc_url( $pessoa_url ); ?>" alt="" loading="lazy" decoding="async">
 	<?php endif; ?>
-
-	<div class="iibpr-cover__scrim"></div>
-
-	<div class="iibpr-cover__top">
-		<?php if ( $show_title ) : ?>
-			<img class="iibpr-cover__logo" src="<?php echo esc_url( $logo ); ?>" alt="IIBPR" style="height:26px;width:auto;max-width:none;">
-		<?php else : ?>
-			<span></span>
-		<?php endif; ?>
-		<?php if ( $level || $type ) : ?>
-			<span class="iibpr-cover__badge"><?php echo esc_html( trim( $level . ( ( $level && $type ) ? ' • ' : '' ) . $type ) ); ?></span>
-		<?php endif; ?>
-	</div>
 
 	<?php if ( $show_title ) : ?>
-	<div class="iibpr-cover__content">
-		<div class="iibpr-cover__rule"></div>
-		<?php if ( $kicker ) : ?>
-			<div class="iibpr-cover__kicker"><?php echo esc_html( $kicker ); ?></div>
-		<?php endif; ?>
+		<img class="iibpr-cover__logo" src="<?php echo esc_url( $logo ); ?>" alt="IIBPR">
 		<h3 class="iibpr-cover__title"><?php echo esc_html( $title ); ?></h3>
-		<?php if ( $date ) : ?>
-		<div class="iibpr-cover__date">
-			<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-			<span><?php echo esc_html( $date ); ?></span>
-		</div>
-		<?php endif; ?>
-	</div>
+		<?php if ( $date ) : ?><div class="iibpr-cover__date"><?php echo esc_html( $date ); ?></div><?php endif; ?>
+		<?php if ( $etiqueta ) : ?><div class="iibpr-cover__tag"><?php echo esc_html( $etiqueta ); ?></div><?php endif; ?>
 	<?php else : ?>
-	<div class="iibpr-cover__center"><img src="<?php echo esc_url( $logo ); ?>" alt="IIBPR" style="height:clamp(40px,9vw,60px);width:auto;max-width:62%;"></div>
+		<div class="iibpr-cover__center"><img src="<?php echo esc_url( $logo ); ?>" alt="IIBPR"></div>
 	<?php endif; ?>
-
-	<div class="iibpr-cover__barline" aria-hidden="true"></div>
 </div>

@@ -16,8 +16,20 @@ if ( $date_start ) {
         $date_display .= ' — ' . iibpr_date_pt( 'd M Y', strtotime( $date_end ) );
     }
 }
-// Linha de data na capa: data do evento (se houver) ou o tipo como fallback.
-$cover_date = $date_display ? $date_display : $event_type;
+// Linha de data na capa: curta, para não invadir a pessoa recortada (ex.: "27–28 Set 2026").
+$cover_date = $event_type;
+if ( $date_start ) {
+	$t1 = strtotime( $date_start );
+	$t2 = $date_end ? strtotime( $date_end ) : 0;
+	if ( $t2 && date( 'Y-m-d', $t2 ) !== date( 'Y-m-d', $t1 ) ) {
+		$mesmo_mes = date( 'm/Y', $t1 ) === date( 'm/Y', $t2 );
+		$cover_date = $mesmo_mes
+			? date( 'j', $t1 ) . '–' . date( 'j', $t2 ) . ' ' . iibpr_date_pt( 'M Y', $t2 )
+			: iibpr_date_pt( 'j M', $t1 ) . ' – ' . iibpr_date_pt( 'j M Y', $t2 );
+	} else {
+		$cover_date = iibpr_date_pt( 'j M Y', $t1 );
+	}
+}
 ?>
 <article class="event-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col">
 
@@ -27,11 +39,10 @@ $cover_date = $date_display ? $date_display : $event_type;
 		get_template_part(
 			'template-parts/course-cover',
 			null,
-			array(
-				'title' => get_the_title(),
-				'type'  => $event_type,
-				'date'  => $cover_date,
-			)
+			iibpr_capa_args( get_the_ID(), array(
+				'type' => trim( $event_type . ( $modality ? ' · ' . $modality : '' ) ),
+				'date' => $cover_date,
+			) )
 		);
 		?>
 	</a>

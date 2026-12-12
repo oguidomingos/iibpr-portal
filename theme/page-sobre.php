@@ -97,7 +97,7 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 			<?php
 			$mvv_defaults = array(
 				1 => array( 'Missão', 'Difundir a Psicomotricidade Relacional Psicodinâmica como caminho de desenvolvimento humano, formando profissionais e transformando vidas através do corpo e da relação.' ),
-				2 => array( 'Visão', 'Ser referência nacional e internacional na formação e na pesquisa em Psicomotricidade Relacional, ampliando o acesso a uma prática humana e baseada em evidências.' ),
+				2 => array( 'Visão', 'Contribuir, no Brasil e no exterior, para a formação e a pesquisa em Psicomotricidade Relacional, ampliando o acesso a uma prática humana e baseada em evidências.' ),
 				3 => array( 'Valores', 'Ética, acolhimento, rigor científico e respeito à singularidade de cada pessoa — o movimento como expressão da vida em relação.' ),
 			);
 			?>

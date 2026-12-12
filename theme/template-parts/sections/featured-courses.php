@@ -51,7 +51,7 @@ $has_cpt_courses = $courses->have_posts();
 		<div class="text-center mb-14 fade-up">
 			<p class="section-label home-courses-label"><?php echo esc_html( iibpr_get( 'iibpr_home_courses_label', 'Formação' ) ); ?></p>
 			<h2 class="section-title home-courses-title"><?php echo wp_kses_post( iibpr_get( 'iibpr_home_courses_title', 'Cursos em Destaque' ) ); ?></h2>
-			<p class="section-subtitle home-courses-subtitle"><?php echo wp_kses_post( iibpr_get( 'iibpr_home_courses_subtitle', 'Formações reconhecidas para profissionais que querem fazer a diferença.' ) ); ?></p>
+			<p class="section-subtitle home-courses-subtitle"><?php echo wp_kses_post( iibpr_get( 'iibpr_home_courses_subtitle', 'Formações para profissionais que querem ampliar a sua prática.' ) ); ?></p>
 		</div>
 
 		<?php if ( $has_cpt_courses ) : ?>

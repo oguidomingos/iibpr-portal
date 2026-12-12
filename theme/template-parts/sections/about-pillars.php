@@ -35,7 +35,7 @@ $mosaic_images = array(
 					<?php echo wp_kses_post( iibpr_get( 'iibpr_about_title', 'Saúde Integral e Relacional' ) ); ?>
 				</h2>
 				<p class="text-gray-600 text-lg leading-relaxed mt-4 about-text">
-					<?php echo wp_kses_post( iibpr_get( 'iibpr_about_text', 'O Instituto IIBPR tem como missão promover a saúde física, mental e social por meio do desenvolvimento humano integral via psicomotricidade relacional. Fundado por profissionais com mais de 20 anos de experiência, oferece formações reconhecidas internacionalmente.' ) ); ?>
+					<?php echo wp_kses_post( iibpr_get( 'iibpr_about_text', 'O Instituto IIBPR tem como missão promover a saúde física, mental e social por meio do desenvolvimento humano integral via psicomotricidade relacional. Fundado por profissionais com mais de 20 anos de experiência, oferece formações com certificação do IIBPR e do IIPR (Itália).' ) ); ?>
 				</p>
 				<a href="<?php echo esc_url( site_url( '/sobre' ) ); ?>" class="btn-secondary mt-6 text-sm py-2 px-6 inline-block">
 					Saiba Mais

@@ -42,7 +42,7 @@ get_header(); ?>
 					'photo'       => iibpr_get( 'iibpr_founder_1_photo' ) ?: $img . 'fabiane2.png',
 					'education'   => 'Pedagogia • Psicopedagogia • Mestrado em Psicomotricidade (Universidade de Évora, Portugal)',
 					'research'    => 'Psicomotricidade Relacional Psicodinâmica • Desenvolvimento Integral Infantil • Educação Somática',
-					'bio'         => 'Com mais de 19 anos dedicados ao estudo e desenvolvimento da Psicomotricidade Relacional, Fabiane é referência na região Centro-Oeste. Sua pesquisa integra saberes da educação, psicologia e neurociência para propor intervenções baseadas em evidências científicas.',
+					'bio'         => 'Com mais de 19 anos dedicados ao estudo e desenvolvimento da Psicomotricidade Relacional, Fabiane atua há anos na região Centro-Oeste. Sua pesquisa integra saberes da educação, psicologia e neurociência para propor intervenções baseadas em evidências científicas.',
 					'lattes'      => 'https://lattes.cnpq.br/',
 				),
 				array(

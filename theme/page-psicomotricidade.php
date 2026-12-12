@@ -136,7 +136,7 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 			$benefit_defaults = array(
 				1 => array( 'Valorização das Potencialidades', 'Foco nos aspectos positivos e na construção de uma autoimagem saudável e congruente.' ),
 				2 => array( 'Autoconhecimento', 'Expressão de sentimentos inconscientes por meio da imagem mental inscrita no corpo.' ),
-				3 => array( 'Progresso Relacional e Comunicativo', 'Superação de dificuldades de interação em um ambiente que acolhe a comunicação corporal.' ),
+				3 => array( 'Progresso Relacional e Comunicativo', 'Apoio às dificuldades de interação em um ambiente que acolhe a comunicação corporal.' ),
 				4 => array( 'Vivência Corporal', 'Descoberta de novas experiências, estimulando espontaneidade, criatividade e bem-estar.' ),
 			);
 			?>

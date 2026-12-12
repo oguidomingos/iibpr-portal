@@ -50,7 +50,7 @@ $hero_bg = iibpr_get( 'iibpr_eventos_hero_bg' );
 		'modelo'    => 'foto',
 		'etiqueta'  => 'Eventos',
 		'titulo'    => iibpr_get( 'iibpr_eventos_hero_title', 'Eventos' ),
-		'subtitulo' => iibpr_get( 'iibpr_eventos_hero_subtitle', 'Fique por dentro das novidades — venha fazer parte de experiências únicas.' ),
+		'subtitulo' => iibpr_get( 'iibpr_eventos_hero_subtitle', 'Fique por dentro das próximas datas e participe.' ),
 		'foto_foco' => '50% 30%',
 		'foto'      => ( iibpr_get( 'iibpr_eventos_hero_bg' ) ?: $img . 'acao-grupo-5.jpg' ),
 	) );

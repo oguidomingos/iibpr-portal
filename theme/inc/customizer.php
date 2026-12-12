@@ -276,7 +276,7 @@ function iibpr_customize_register( $wp_customize ) {
     $courses_intro_fields = array(
         'iibpr_home_courses_label'    => array( 'label' => 'Label da seção', 'default' => 'Formação', 'type' => 'text' ),
         'iibpr_home_courses_title'    => array( 'label' => 'Título da seção', 'default' => 'Cursos em Destaque', 'type' => 'text' ),
-        'iibpr_home_courses_subtitle' => array( 'label' => 'Subtítulo da seção', 'default' => 'Formações reconhecidas para profissionais que querem fazer a diferença.', 'type' => 'textarea' ),
+        'iibpr_home_courses_subtitle' => array( 'label' => 'Subtítulo da seção', 'default' => 'Formações para profissionais que querem ampliar a sua prática.', 'type' => 'textarea' ),
     );
     foreach ( $courses_intro_fields as $id => $args ) {
         $wp_customize->add_setting( $id, array( 'default' => $args['default'], 'sanitize_callback' => 'wp_kses_post', 'transport' => 'postMessage' ) );
@@ -505,7 +505,7 @@ function iibpr_customize_register( $wp_customize ) {
     $wp_customize->add_control( 'iibpr_sobre_mvv_heading', array( 'label' => 'Título', 'section' => 'iibpr_sobre_mvv_section', 'type' => 'text' ) );
     $mvv_defaults = array(
         1 => array( 'title' => 'Missão', 'text' => 'Desenvolver pessoas autoconscientes capazes de promover o bem social através da saúde gerada pelo autoconhecimento, pela autorregulação e pela integração Psicocorporal.' ),
-        2 => array( 'title' => 'Visão',  'text' => 'Ser referência em Psicomotricidade no Centro-Oeste do Brasil, integrando elementos da cultura brasileira com os saberes globais na perspectiva da intervenção Psicocorporal.' ),
+        2 => array( 'title' => 'Visão',  'text' => 'Atuar em Psicomotricidade no Centro-Oeste do Brasil, integrando elementos da cultura brasileira com os saberes globais na perspectiva da intervenção Psicocorporal.' ),
         3 => array( 'title' => 'Valores','text' => 'Respeito · Movimento · Consciência · Amor · Ludicidade · Alegria · Visão Holística · Autoconhecimento · Autorregulação · Intercâmbio · Relação' ),
     );
     for ( $i = 1; $i <= 3; $i++ ) {
@@ -636,8 +636,8 @@ function iibpr_customize_register( $wp_customize ) {
     $prp_benefit_defaults = array(
         1 => array( 'title' => 'Valorização das Potencialidades', 'text' => 'Foco nos aspectos positivos para construir/reconstruir uma autoimagem saudável e superar déficits.' ),
         2 => array( 'title' => 'Autoconhecimento',                 'text' => 'Expressão de sentimentos inconscientes por meio das imagens mentais inscritas no corpo.' ),
-        3 => array( 'title' => 'Progresso Relacional e Comunicativo', 'text' => 'Superação de dificuldades de interação em ambiente acolhedor.' ),
-        4 => array( 'title' => 'Vivência Corporal',                 'text' => 'Novas experiências que estimulam a espontaneidade e melhoram o desempenho psicomotor.' ),
+        3 => array( 'title' => 'Progresso Relacional e Comunicativo', 'text' => 'Apoio às dificuldades de interação em ambiente acolhedor.' ),
+        4 => array( 'title' => 'Vivência Corporal',                 'text' => 'Novas experiências que estimulam a espontaneidade e favorecem o desenvolvimento psicomotor.' ),
     );
     for ( $i = 1; $i <= 4; $i++ ) {
         $wp_customize->add_setting( "iibpr_prp_benefit_{$i}_title", array( 'default' => $prp_benefit_defaults[$i]['title'], 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'postMessage' ) );
@@ -698,7 +698,7 @@ function iibpr_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'iibpr_cursos_hero_section', array( 'title' => 'Hero', 'panel' => 'iibpr_cursos_page_panel' ) );
     $wp_customize->add_setting( 'iibpr_cursos_hero_title', array( 'default' => 'Nossos Cursos', 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'postMessage' ) );
     $wp_customize->add_control( 'iibpr_cursos_hero_title', array( 'label' => 'Título', 'section' => 'iibpr_cursos_hero_section', 'type' => 'text' ) );
-    $wp_customize->add_setting( 'iibpr_cursos_hero_subtitle', array( 'default' => 'Formações reconhecidas em psicomotricidade relacional para profissionais de todas as áreas.', 'sanitize_callback' => 'wp_kses_post', 'transport' => 'postMessage' ) );
+    $wp_customize->add_setting( 'iibpr_cursos_hero_subtitle', array( 'default' => 'Formações em psicomotricidade relacional para profissionais de todas as áreas.', 'sanitize_callback' => 'wp_kses_post', 'transport' => 'postMessage' ) );
     $wp_customize->add_control( 'iibpr_cursos_hero_subtitle', array( 'label' => 'Subtítulo', 'section' => 'iibpr_cursos_hero_section', 'type' => 'textarea' ) );
     $wp_customize->add_setting( 'iibpr_cursos_hero_bg', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'iibpr_cursos_hero_bg', array( 'label' => 'Imagem de Fundo', 'section' => 'iibpr_cursos_hero_section' ) ) );
@@ -722,7 +722,7 @@ function iibpr_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'iibpr_eventos_hero_section', array( 'title' => 'Hero', 'panel' => 'iibpr_eventos_page_panel' ) );
     $wp_customize->add_setting( 'iibpr_eventos_hero_title',    array( 'default' => 'Eventos', 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'postMessage' ) );
     $wp_customize->add_control( 'iibpr_eventos_hero_title',    array( 'label' => 'Título', 'section' => 'iibpr_eventos_hero_section', 'type' => 'text' ) );
-    $wp_customize->add_setting( 'iibpr_eventos_hero_subtitle', array( 'default' => 'Fique por dentro das novidades — venha fazer parte de experiências únicas.', 'sanitize_callback' => 'wp_kses_post', 'transport' => 'postMessage' ) );
+    $wp_customize->add_setting( 'iibpr_eventos_hero_subtitle', array( 'default' => 'Fique por dentro das próximas datas e participe.', 'sanitize_callback' => 'wp_kses_post', 'transport' => 'postMessage' ) );
     $wp_customize->add_control( 'iibpr_eventos_hero_subtitle', array( 'label' => 'Subtítulo', 'section' => 'iibpr_eventos_hero_section', 'type' => 'textarea' ) );
     $wp_customize->add_setting( 'iibpr_eventos_hero_bg',       array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'iibpr_eventos_hero_bg', array( 'label' => 'Imagem de Fundo', 'section' => 'iibpr_eventos_hero_section' ) ) );

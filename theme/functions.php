@@ -141,6 +141,7 @@ require __DIR__ . '/inc/capas.php';
 require __DIR__ . '/inc/streaming/icons.php';
 require __DIR__ . '/inc/streaming/cpt-aula.php';
 require __DIR__ . '/inc/streaming/tipos.php';
+require __DIR__ . '/inc/streaming/trilhas.php';
 require __DIR__ . '/inc/streaming/access.php';
 require __DIR__ . '/inc/streaming/bunny.php';
 require __DIR__ . '/inc/streaming/progress.php';

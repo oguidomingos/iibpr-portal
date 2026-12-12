@@ -9,7 +9,9 @@
 
 get_header();
 
-get_template_part( 'template-parts/page-hero', null, array(
+?>
+<main id="main" class="site-main">
+<?php get_template_part( 'template-parts/page-hero', null, array(
 	'id'        => 'busca-hero',
 	'modelo'    => 'texto',
 	'etiqueta'  => 'Busca',
@@ -18,7 +20,6 @@ get_template_part( 'template-parts/page-hero', null, array(
 	'subtitulo' => have_posts() ? '' : 'Nada encontrado. Tente outras palavras.',
 ) );
 ?>
-<main id="main" class="site-main">
 	<section class="section-padding bg-warm-white">
 		<div class="container-narrow">
 		<?php if ( have_posts() ) : ?>

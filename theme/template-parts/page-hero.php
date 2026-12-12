@@ -34,12 +34,12 @@ static $iibpr_hero_css = false;
 if ( ! $iibpr_hero_css ) :
 	$iibpr_hero_css = true; ?>
 	<style id="iibpr-page-hero-styles">
-		.iibpr-hero{position:relative;overflow:hidden;color:#fff;margin-top:-72px;padding:72px 0 0;isolation:isolate;
+		.iibpr-hero{position:relative;overflow:hidden;color:#fff;margin-top:-72px;padding:72px 0 0;box-sizing:content-box;isolation:isolate;
 			background:#14602b url('<?php echo esc_url( $capas . 'hero-gradiente.jpg' ); ?>') center/cover;font-family:"Inter",ui-sans-serif,system-ui,sans-serif}
 		.iibpr-hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.45;background:url('<?php echo esc_url( $capas . 'hero-padrao.webp' ); ?>') center/cover}
-		.iibpr-hero__in{position:relative;z-index:2;max-width:1024px;margin:0 auto;padding:0 24px;min-height:403px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+		.iibpr-hero__in{position:relative;z-index:2;max-width:1024px;margin:0 auto;padding:56px 24px;min-height:331px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px}
 		.iibpr-hero__tag{align-self:flex-start;font-size:14px;font-weight:500;background:rgba(255,255,255,.16);padding:8px 20px;border-radius:10px}
-		.iibpr-hero__title{margin:0;max-width:600px;font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.01em}
+		.iibpr-hero__title{margin:0;max-width:720px;font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.01em}
 		.iibpr-hero__sub{margin:0;max-width:520px;font-size:clamp(16px,1.3vw,19px);line-height:1.45;opacity:.95}
 		.iibpr-hero__cta{align-self:flex-start;margin-top:6px;display:inline-block;background:#fff;color:#14602b;font-weight:600;font-size:15px;padding:12px 28px;border-radius:99px;text-decoration:none}
 		.iibpr-hero__cta:hover{background:#e9f5e4}

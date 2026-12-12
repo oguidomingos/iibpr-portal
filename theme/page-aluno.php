@@ -134,6 +134,25 @@ get_header(); ?>
 				) );
 			}
 
+			// Row: Trilhas de formação.
+			$trilhas = get_posts( array( 'post_type' => 'iibpr_trilha', 'numberposts' => 6, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+			if ( $trilhas ) : ?>
+				<div>
+					<h2 class="text-lg md:text-xl font-bold text-white mb-4">Trilhas de formação</h2>
+					<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+						<?php foreach ( $trilhas as $t ) :
+							$cs = iibpr_trilha_cursos( $t->ID ); $feitos = 0;
+							foreach ( $cs as $cid ) { if ( iibpr_user_has_course( $uid, $cid ) && iibpr_curso_percentual( $uid, $cid ) >= 100 ) { $feitos++; } } ?>
+							<a href="<?php echo esc_url( get_permalink( $t ) ); ?>" class="block rounded-xl bg-neutral-900 hover:bg-neutral-800 ring-1 ring-white/10 p-5 no-underline transition-colors">
+								<p class="text-xs uppercase tracking-wider text-iibpr-light mb-1">Trilha</p>
+								<h3 class="text-white font-semibold mb-2"><?php echo esc_html( $t->post_title ); ?></h3>
+								<p class="text-sm text-neutral-400"><?php echo (int) $feitos; ?> de <?php echo count( $cs ); ?> cursos concluídos</p>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif;
+
 			// Row: Explorar (comprar).
 			if ( ! empty( $explore ) ) {
 				$cards = '';

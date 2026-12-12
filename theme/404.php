@@ -6,7 +6,9 @@
  */
 get_header();
 
-get_template_part( 'template-parts/page-hero', null, array(
+?>
+<main id="main" class="site-main">
+<?php get_template_part( 'template-parts/page-hero', null, array(
 	'id'        => 'erro-404',
 	'modelo'    => 'texto',
 	'etiqueta'  => 'Erro 404',
@@ -14,7 +16,6 @@ get_template_part( 'template-parts/page-hero', null, array(
 	'subtitulo' => 'O endereço pode ter mudado ou o conteúdo foi removido. Veja os caminhos abaixo.',
 ) );
 ?>
-<main id="main" class="site-main">
 	<section class="section-padding bg-warm-white">
 		<div class="container-narrow text-center max-w-2xl mx-auto">
 			<div class="max-w-md mx-auto mb-10"><?php get_search_form(); ?></div>

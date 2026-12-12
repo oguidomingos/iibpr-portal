@@ -115,6 +115,7 @@ add_action( 'customize_preview_init', function() {
 require __DIR__ . '/inc/customizer.php';
 require __DIR__ . '/inc/cpt.php';
 require __DIR__ . '/inc/meta-boxes.php';
+require __DIR__ . '/inc/capas.php';
 
 // Streaming / Área de membros (Netflix)
 require __DIR__ . '/inc/streaming/icons.php';
@@ -152,17 +153,25 @@ if ( ! function_exists( 'iibpr_get' ) ) {
  */
 if ( ! function_exists( 'iibpr_date_pt' ) ) {
     function iibpr_date_pt( $format, $timestamp = null ) {
-        $months = array(
+        $longos = array(
             'January' => 'Janeiro', 'February' => 'Fevereiro', 'March' => 'Março',
             'April' => 'Abril', 'May' => 'Maio', 'June' => 'Junho',
             'July' => 'Julho', 'August' => 'Agosto', 'September' => 'Setembro',
             'October' => 'Outubro', 'November' => 'Novembro', 'December' => 'Dezembro',
+        );
+        $curtos = array(
             'Jan' => 'Jan', 'Feb' => 'Fev', 'Mar' => 'Mar', 'Apr' => 'Abr',
             'May' => 'Mai', 'Jun' => 'Jun', 'Jul' => 'Jul', 'Aug' => 'Ago',
             'Sep' => 'Set', 'Oct' => 'Out', 'Nov' => 'Nov', 'Dec' => 'Dez',
         );
         if ( $timestamp === null ) $timestamp = time();
-        $date = date( $format, $timestamp );
-        return str_replace( array_keys( $months ), array_values( $months ), $date );
+        // Traduz o mês pelo token do formato (F = nome completo, M = abreviado), sem trocar texto solto.
+        $f = strtr( $format, array( 'F' => '\\@\\L', 'M' => '\\@\\C' ) );
+        $out = date( $f, $timestamp );
+        $mes_longo = date( 'F', $timestamp );
+        $mes_curto = date( 'M', $timestamp );
+        $out = str_replace( '@L', $longos[ $mes_longo ], $out ); // nome do mês em português, capitalizado ("Maio")
+        $out = str_replace( '@C', $curtos[ $mes_curto ], $out );
+        return $out;
     }
 }

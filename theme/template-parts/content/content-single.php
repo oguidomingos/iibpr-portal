@@ -28,7 +28,7 @@
 			<?php echo esc_html( $cats[0]->name ); ?>
 		</span>
 		<?php endif; ?>
-		<span class="text-gray-400 text-sm"><?php echo get_the_date(); ?></span>
+		<span class="text-gray-400 text-sm"><?php echo mb_strtolower( iibpr_date_pt( 'j \\d\\e F \\d\\e Y', get_the_time( 'U' ) ) ); ?></span>
 	</div>
 
 	<!-- Title -->

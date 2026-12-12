@@ -32,7 +32,7 @@
 			</div>
 
 			<!-- Mobile toggle -->
-			<button class="mobile-menu-toggle md:hidden text-gray-600 hover:text-iibpr-green focus:outline-none focus:ring-2 focus:ring-iibpr-green rounded p-1"
+			<button class="mobile-menu-toggle lg:hidden text-gray-600 hover:text-iibpr-green focus:outline-none focus:ring-2 focus:ring-iibpr-green rounded p-1"
 			        aria-label="<?php esc_attr_e( 'Abrir menu', 'iibpr-theme' ); ?>"
 			        aria-expanded="false" aria-controls="site-navigation">
 				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 menu-icon-open" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -44,7 +44,7 @@
 			</button>
 
 			<!-- Navigation -->
-			<nav id="site-navigation" class="main-navigation hidden md:flex items-center gap-4" aria-label="<?php esc_attr_e( 'Menu Principal', 'iibpr-theme' ); ?>">
+			<nav id="site-navigation" class="main-navigation hidden lg:flex items-center gap-4" aria-label="<?php esc_attr_e( 'Menu Principal', 'iibpr-theme' ); ?>">
 				<?php
 				wp_nav_menu( array(
 					'theme_location' => 'primary',

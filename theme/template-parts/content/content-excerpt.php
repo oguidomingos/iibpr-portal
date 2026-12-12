@@ -10,23 +10,7 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class('bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full'); ?>>
 
-	<!-- Featured Image -->
-	<div class="h-48 overflow-hidden">
-		<?php if ( has_post_thumbnail() ) : ?>
-		<?php
-		the_post_thumbnail( 'medium_large', array(
-			'class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-300',
-			'loading' => 'lazy'
-		) );
-		?>
-		<?php else : ?>
-		<div class="w-full h-full bg-gradient-to-br from-iibpr-green to-iibpr-green-dark flex items-center justify-center">
-			<svg class="w-12 h-12 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-			</svg>
-		</div>
-		<?php endif; ?>
-	</div>
+	<?php get_template_part( 'template-parts/cards/post-cover' ); ?>
 
 	<!-- Content -->
 	<div class="p-6 flex flex-col flex-1">
@@ -40,7 +24,7 @@
 				<?php echo esc_html( $cats[0]->name ); ?>
 			</span>
 			<?php endif; ?>
-			<span class="text-gray-400 text-sm"><?php echo get_the_date(); ?></span>
+			<span class="text-gray-400 text-sm"><?php echo mb_strtolower( iibpr_date_pt( 'j \\d\\e F \\d\\e Y', get_the_time( 'U' ) ) ); ?></span>
 		</div>
 
 		<!-- Title -->

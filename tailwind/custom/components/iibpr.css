@@ -118,7 +118,7 @@
 }
 
 .main-navigation {
-	@apply hidden md:flex items-center gap-1;
+	@apply hidden lg:flex items-center gap-1;
 }
 
 .main-navigation ul {
@@ -135,7 +135,7 @@
 }
 
 .main-navigation.open {
-	@apply flex flex-col absolute top-full left-0 right-0 bg-warm-white shadow-lg p-6 md:relative md:flex-row md:p-0 md:shadow-none;
+	@apply flex flex-col absolute top-full left-0 right-0 bg-warm-white shadow-lg p-6 lg:relative lg:flex-row lg:p-0 lg:shadow-none;
 }
 
 .main-navigation.open ul {

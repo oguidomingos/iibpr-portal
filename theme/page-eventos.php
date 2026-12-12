@@ -44,13 +44,17 @@ $hero_bg = iibpr_get( 'iibpr_eventos_hero_bg' );
 <main id="main" class="site-main">
 
 	<!-- Hero -->
-	<section id="eventos-hero" class="py-20 px-4 md:px-8 text-white text-center -mt-[72px] pt-[92px] relative overflow-hidden"
-	         style="background-image: linear-gradient(135deg, rgba(64,72,86,0.88) 0%, rgba(58,90,42,0.82) 100%), url('<?php echo $hero_bg ? esc_url( $hero_bg ) : esc_url( $img . 'acao-grupo-5.jpg' ); ?>'); background-size: cover; background-position: center;">
-		<div class="max-w-4xl mx-auto relative z-10">
-			<h1 class="text-4xl md:text-5xl font-extrabold mb-4 page-hero-title"><?php echo esc_html( iibpr_get( 'iibpr_eventos_hero_title', 'Eventos' ) ); ?></h1>
-			<p class="text-xl opacity-90 page-hero-subtitle"><?php echo esc_html( iibpr_get( 'iibpr_eventos_hero_subtitle', 'Fique por dentro das novidades — venha fazer parte de experiências únicas.' ) ); ?></p>
-		</div>
-	</section>
+	<?php
+	get_template_part( 'template-parts/page-hero', null, array(
+		'id'        => 'eventos-hero',
+		'modelo'    => 'foto',
+		'etiqueta'  => 'Eventos',
+		'titulo'    => iibpr_get( 'iibpr_eventos_hero_title', 'Eventos' ),
+		'subtitulo' => iibpr_get( 'iibpr_eventos_hero_subtitle', 'Fique por dentro das novidades — venha fazer parte de experiências únicas.' ),
+		'foto_foco' => '50% 30%',
+		'foto'      => ( iibpr_get( 'iibpr_eventos_hero_bg' ) ?: $img . 'acao-grupo-5.jpg' ),
+	) );
+	?>
 
 	<!-- Featured Event Card -->
 	<?php if ( iibpr_get( 'iibpr_eventos_feat_show', '1' ) ) : ?>

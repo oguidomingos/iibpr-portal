@@ -34,12 +34,11 @@ if ( $start_date ) {
 		get_template_part(
 			'template-parts/course-cover',
 			null,
-			array(
-				'title' => get_the_title(),
+			iibpr_capa_args( get_the_ID(), array(
 				'level' => $level_name,
 				'type'  => $modality_name,
 				'date'  => $cover_date,
-			)
+			) )
 		);
 		?>
 	</a>

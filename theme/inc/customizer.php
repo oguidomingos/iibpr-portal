@@ -442,7 +442,7 @@ function iibpr_customize_register( $wp_customize ) {
         'iibpr_cta_btn_label' => array( 'label' => 'Texto Botão 1', 'default' => 'Inscreva-se Agora', 'type' => 'text', 'transport' => 'postMessage' ),
         'iibpr_cta_btn_url'   => array( 'label' => 'URL Botão 1',   'default' => 'https://wa.me/5561991572149', 'type' => 'text', 'transport' => 'refresh' ),
         'iibpr_cta_btn2_label'=> array( 'label' => 'Texto Botão 2', 'default' => 'Fale Conosco', 'type' => 'text', 'transport' => 'postMessage' ),
-        'iibpr_cta_btn2_url'  => array( 'label' => 'URL Botão 2',   'default' => 'mailto:contato@institutoibpr.org.br', 'type' => 'text', 'transport' => 'refresh' ),
+        'iibpr_cta_btn2_url'  => array( 'label' => 'URL Botão 2',   'default' => 'mailto:contato@institutoibpr.com.br', 'type' => 'text', 'transport' => 'refresh' ),
     );
     foreach ( $cta_fields as $id => $args ) {
         $wp_customize->add_setting( $id, array( 'default' => $args['default'], 'sanitize_callback' => 'wp_kses_post', 'transport' => $args['transport'] ) );

@@ -101,3 +101,32 @@ function iibpr_wc_empty_cart_redirect_url( $url ) {
     return $aluno_url ? $aluno_url : $url;
 }
 add_filter( 'woocommerce_return_to_shop_redirect', 'iibpr_wc_empty_cart_redirect_url' );
+
+/**
+ * Curso é vendido uma vez por pessoa: produto vinculado a curso nunca passa de 1 unidade no carrinho
+ * (o link de compra faz add-to-cart a cada acesso e a quantidade crescia ao recarregar a página).
+ */
+function iibpr_wc_curso_individual( $individually, $product ) {
+    if ( $product && (int) get_post_meta( $product->get_id(), '_iibpr_linked_curso_id', true ) ) {
+        return true;
+    }
+    return $individually;
+}
+add_filter( 'woocommerce_is_sold_individually', 'iibpr_wc_curso_individual', 10, 2 );
+
+/** Público do IIBPR é brasileiro: o país de cobrança já vem preenchido. */
+function iibpr_wc_pais_padrao( $country ) {
+    return $country ? $country : 'BR';
+}
+add_filter( 'default_checkout_billing_country', 'iibpr_wc_pais_padrao' );
+add_filter( 'default_checkout_shipping_country', 'iibpr_wc_pais_padrao' );
+
+/**
+ * Pagamento combinado com o IIBPR (PIX, boleto ou cartão enviados por WhatsApp):
+ * o pedido fica "aguardando" e o acesso só é liberado quando a equipe marca "Concluído".
+ * Sem isso, o WooCommerce coloca o pedido em "processando", que libera o curso sem pagamento.
+ */
+function iibpr_wc_pagamento_manual_aguarda( $status, $order = null ) {
+	return 'on-hold';
+}
+add_filter( 'woocommerce_cod_process_payment_order_status', 'iibpr_wc_pagamento_manual_aguarda', 10, 2 );

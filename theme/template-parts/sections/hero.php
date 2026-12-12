@@ -5,6 +5,7 @@
  * Uses the same carousel JS infrastructure (.carousel-wrapper / .carousel-track / .carousel-slide).
  */
 $img = get_template_directory_uri() . '/images/';
+$capas = $img . 'capas/';
 
 // Default images per slide
 $default_images = array(
@@ -21,7 +22,7 @@ $slide_defaults = array(
 		'tagline'   => 'Formação · Pesquisa · Extensão',
 		'title'     => 'Instituto Ítalo Brasileiro de Psicologia Relacional',
 		'subtitle'  => 'Formação reconhecida em psicomotricidade relacional psicodinâmica para profissionais de todas as áreas.',
-		'cutout'    => $img . 'brand/cutout-fabiane.png',
+		'cutout'    => $capas . 'hero-casal.webp',
 		'desc'      => '',
 		'cta_label' => 'Conheça o IIBPR',
 		'cta_url'   => '/sobre',
@@ -29,10 +30,10 @@ $slide_defaults = array(
 		'sec_url'   => '/cursos',
 	),
 	2 => array(
-		'tagline'   => 'Inscrições Abertas · Julho 2026',
-		'title'     => 'Formação em PRP — Módulo Avançado',
-		'subtitle'  => 'Psicomotricidade Relacional Psicodinâmica · 07 a 12 de julho de 2026 · Presencial.',
-		'cutout'    => $img . 'brand/cutout-augusto.png',
+		'tagline'   => 'Inscrições abertas',
+		'title'     => 'Formação em Psicomotricidade Relacional',
+		'subtitle'  => 'Turmas presenciais e online, com certificado. Conheça as próximas datas e garanta a sua vaga.',
+		'cutout'    => $capas . 'pessoa-2850.webp',
 		'desc'      => '',
 		'cta_label' => 'Quero Garantir Minha Vaga',
 		'cta_url'   => '/cursos',
@@ -42,6 +43,7 @@ $slide_defaults = array(
 	3 => array(
 		'tagline'   => 'Coordenadora Acadêmica',
 		'title'     => 'Dra. Fabiane Alves Crispim',
+		'cutout'    => $capas . 'pessoa-2845.webp',
 		'subtitle'  => '"O corpo é o primeiro instrumento de aprendizagem da criança."',
 		'desc'      => '',
 		'cta_label' => 'Conheça a Equipe',
@@ -52,6 +54,7 @@ $slide_defaults = array(
 	4 => array(
 		'tagline'   => 'Diretor do IIBPR',
 		'title'     => 'Prof. Augusto Parras Albuquerque',
+		'cutout'    => $capas . 'pessoa-2819.webp',
 		'subtitle'  => '"A psicomotricidade relacional transforma vidas através do corpo."',
 		'desc'      => '',
 		'cta_label' => 'Conheça a Equipe',
@@ -62,6 +65,7 @@ $slide_defaults = array(
 	5 => array(
 		'tagline'   => 'Mais de 25 anos dedicados à PR',
 		'title'     => 'Conheça Nossos Fundadores',
+		'cutout'    => $capas . 'pessoa-2871.webp',
 		'subtitle'  => 'Referência na formação de psicomotricistas no Brasil e no mundo.',
 		'desc'      => '',
 		'cta_label' => 'Sobre o IIBPR',
@@ -98,14 +102,15 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 
 <style>
 	.iibpr-hero-slide{min-height:clamp(420px,50vh,560px);}
-	.iibpr-hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(120deg,#374050 0%,#3f5a35 55%,#5A9A42 100%);}
-	.iibpr-hero-tex{position:absolute;inset:0;z-index:1;mix-blend-mode:soft-light;opacity:.13;background-repeat:repeat;background-size:300px auto;}
-	.iibpr-hero-wave{position:absolute;z-index:2;left:-60px;right:-60px;bottom:54px;height:104px;opacity:.32;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none;}
+	.iibpr-hero-bg{position:absolute;inset:0;z-index:0;background:#14602b url('<?php echo esc_url( $capas . 'hero-gradiente.jpg' ); ?>') center/cover;}
+	.iibpr-hero-tex{position:absolute;inset:0;z-index:1;opacity:.45;background:url('<?php echo esc_url( $capas . 'hero-padrao.webp' ); ?>') center/cover;}
+	.iibpr-hero-wave{display:none;position:absolute;z-index:2;left:-60px;right:-60px;bottom:54px;height:104px;opacity:.32;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none;}
 	/* centered container with side margins */
 	.iibpr-hero-inner{position:relative;z-index:4;width:100%;max-width:1180px;margin:0 auto;padding:0 40px;
 		display:flex;align-items:center;min-height:clamp(420px,50vh,560px);}
-	.iibpr-hero-cut{position:absolute;z-index:3;right:0;bottom:0;height:88%;width:auto;max-width:34%;
-		object-fit:contain;object-position:bottom;filter:drop-shadow(-22px 18px 40px rgba(0,0,0,.4));}
+	.iibpr-hero-cut{position:absolute;z-index:3;right:2%;bottom:0;height:calc(100% - 72px);width:auto;max-width:42%;
+		object-fit:contain;object-position:bottom;}
+	.hero-slide-title{font-family:'Playfair Display',ui-serif,Georgia,serif;font-weight:600;letter-spacing:-.01em;}
 	.iibpr-hero-textcol{padding:80px 0 48px;}
 	.iibpr-hero-content{max-width:560px;}
 	@media (max-width:1023px){
@@ -183,7 +188,7 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 
 					<!-- Brand background: green gradient + monogram texture + wave -->
 					<div class="iibpr-hero-bg" aria-hidden="true"></div>
-					<div class="iibpr-hero-tex" aria-hidden="true" style="background-image:url('<?php echo esc_url( $iibpr_brand . 'texture-1.png' ); ?>');"></div>
+					<div class="iibpr-hero-tex" aria-hidden="true" ></div>
 					<div class="iibpr-hero-wave" aria-hidden="true" style="background-image:url('<?php echo esc_url( $iibpr_brand . 'line-white.png' ); ?>');"></div>
 
 					<?php if ( empty( $slide['cutout'] ) && ! empty( $slide['image'] ) ) : ?>

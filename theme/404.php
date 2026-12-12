@@ -1,31 +1,31 @@
 <?php
 /**
- * The template for displaying 404 pages (not found)
- *
- * @link https://codex.wordpress.org/Creating_an_Error_404_Page
+ * Página 404: modelo "só texto" do hero + atalhos úteis.
  *
  * @package iibpr_main
  */
-
 get_header();
+
+get_template_part( 'template-parts/page-hero', null, array(
+	'id'        => 'erro-404',
+	'modelo'    => 'texto',
+	'etiqueta'  => 'Erro 404',
+	'titulo'    => 'Não encontramos esta página',
+	'subtitulo' => 'O endereço pode ter mudado ou o conteúdo foi removido. Veja os caminhos abaixo.',
+) );
 ?>
-
-	<section id="primary">
-		<main id="main">
-
-			<div>
-				<header class="page-header">
-					<h1 class="page-title"><?php esc_html_e( 'Page Not Found', 'iibpr_main' ); ?></h1>
-				</header><!-- .page-header -->
-
-				<div <?php iibpr_main_content_class( 'page-content' ); ?>>
-					<p><?php esc_html_e( 'This page could not be found. It might have been removed or renamed, or it may never have existed.', 'iibpr_main' ); ?></p>
-					<?php get_search_form(); ?>
-				</div><!-- .page-content -->
+<main id="main" class="site-main">
+	<section class="section-padding bg-warm-white">
+		<div class="container-narrow text-center max-w-2xl mx-auto">
+			<div class="max-w-md mx-auto mb-10"><?php get_search_form(); ?></div>
+			<div class="flex flex-wrap justify-center gap-3">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="bg-iibpr-green text-white px-6 py-3 rounded-full font-semibold no-underline">Início</a>
+				<a href="<?php echo esc_url( home_url( '/cursos/' ) ); ?>" class="px-6 py-3 rounded-full border border-iibpr-green text-iibpr-green font-semibold no-underline">Cursos</a>
+				<a href="<?php echo esc_url( home_url( '/eventos/' ) ); ?>" class="px-6 py-3 rounded-full border border-iibpr-green text-iibpr-green font-semibold no-underline">Eventos</a>
+				<a href="<?php echo esc_url( home_url( '/contato/' ) ); ?>" class="px-6 py-3 rounded-full border border-iibpr-green text-iibpr-green font-semibold no-underline">Falar com a gente</a>
 			</div>
-
-		</main><!-- #main -->
-	</section><!-- #primary -->
-
+		</div>
+	</section>
+</main>
 <?php
 get_footer();

@@ -35,7 +35,23 @@ function iibpr_aula_meta_box_cb( $post ) {
 
     $cursos = get_posts( array( 'post_type' => 'iibpr_curso', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
 
+    $tipo   = function_exists( 'iibpr_lesson_type' ) ? iibpr_lesson_type( $post->ID ) : 'video';
+    $quiz   = get_post_meta( $post->ID, '_iibpr_aula_quiz', true );
+    $av_dt  = get_post_meta( $post->ID, '_iibpr_aula_aovivo_data', true );
+    $av_rp  = get_post_meta( $post->ID, '_iibpr_aula_aovivo_replay', true );
+
     echo '<table class="form-table">';
+
+    echo '<tr><th><label for="_iibpr_aula_tipo">Tipo de conteúdo</label></th><td>';
+    echo '<select id="_iibpr_aula_tipo" name="_iibpr_aula_tipo">';
+    foreach ( iibpr_lesson_types() as $slug => $info ) {
+        echo '<option value="' . esc_attr( $slug ) . '" ' . selected( $tipo, $slug, false ) . '>' . esc_html( $info[0] ) . '</option>';
+    }
+    echo '</select><p class="description" id="iibpr-tipo-ajuda"></p></td></tr>';
+
+    echo '<tr class="iibpr-tr-aovivo"><th><label for="_iibpr_aula_aovivo_data">Data e hora do encontro</label></th><td><input type="datetime-local" id="_iibpr_aula_aovivo_data" name="_iibpr_aula_aovivo_data" value="' . esc_attr( $av_dt ) . '"></td></tr>';
+    echo '<tr class="iibpr-tr-aovivo"><th><label for="_iibpr_aula_aovivo_replay">Link da gravação</label></th><td><input type="url" id="_iibpr_aula_aovivo_replay" name="_iibpr_aula_aovivo_replay" value="' . esc_attr( $av_rp ) . '" class="regular-text" placeholder="https://youtu.be/..."><p class="description">Depois do encontro, cole aqui a gravação (YouTube, Vimeo ou MP4).</p></td></tr>';
+    echo '<tr class="iibpr-tr-quiz"><th><label for="_iibpr_aula_quiz">Perguntas do quiz</label></th><td><textarea id="_iibpr_aula_quiz" name="_iibpr_aula_quiz" rows="6" class="large-text" placeholder="Qual é o foco da PRP?|O corpo em relação;Só a fala;Só exercícios|1">' . esc_textarea( $quiz ) . '</textarea><p class="description">Uma pergunta por linha: <code>Pergunta|Opção A;Opção B;Opção C|número da correta</code>. Nota mínima: 70%.</p></td></tr>';
 
     echo '<tr><th><label for="_iibpr_aula_curso_id">Curso</label></th><td>';
     echo '<select id="_iibpr_aula_curso_id" name="_iibpr_aula_curso_id" class="regular-text">';
@@ -49,9 +65,9 @@ function iibpr_aula_meta_box_cb( $post ) {
     echo '<input type="text" id="_iibpr_aula_modulo" name="_iibpr_aula_modulo" value="' . esc_attr( $modulo ) . '" class="regular-text" placeholder="Ex: Módulo 1 — Fundamentos">';
     echo '<p class="description">Deixe vazio para agrupar em "Aulas". A ordem dos episódios usa o campo <strong>Ordem</strong> (Atributos da Página).</p></td></tr>';
 
-    echo '<tr><th><label for="_iibpr_aula_bunny_video_id">Bunny Video ID</label></th><td>';
+    echo '<tr class="iibpr-tr-conteudo"><th><label for="_iibpr_aula_bunny_video_id">Conteúdo (vídeo, áudio, PDF ou slides)</label></th><td>';
     echo '<input type="text" id="_iibpr_aula_bunny_video_id" name="_iibpr_aula_bunny_video_id" value="' . esc_attr( $bunny ) . '" class="regular-text" placeholder="GUID do vídeo no Bunny Stream">';
-    echo '<p class="description">Cole o GUID do vídeo (aba Bunny Stream → vídeo → GUID). O upload direto pelo painel virá numa fase futura.</p></td></tr>';
+    echo '<p class="description">Cole o GUID do vídeo (aba Bunny Stream → vídeo → GUID). Para enviar um arquivo (MP4, MP3 ou PDF) direto do computador, use o botão <strong>Enviar arquivo</strong> ao lado.</p></td></tr>';
 
     echo '<tr><th><label for="_iibpr_aula_duracao">Duração</label></th><td>';
     echo '<input type="text" id="_iibpr_aula_duracao" name="_iibpr_aula_duracao" value="' . esc_attr( $duracao ) . '" class="regular-text" placeholder="Ex: 12:45">';
@@ -154,6 +170,12 @@ function iibpr_save_streaming_meta( $post_id ) {
         update_post_meta( $post_id, '_iibpr_aula_duracao', isset( $_POST['_iibpr_aula_duracao'] ) ? sanitize_text_field( $_POST['_iibpr_aula_duracao'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_material_url', isset( $_POST['_iibpr_aula_material_url'] ) ? esc_url_raw( $_POST['_iibpr_aula_material_url'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_materiais', isset( $_POST['_iibpr_aula_materiais'] ) ? sanitize_textarea_field( $_POST['_iibpr_aula_materiais'] ) : '' );
+        $tipos_ok = array_keys( iibpr_lesson_types() );
+        $tipo_in  = isset( $_POST['_iibpr_aula_tipo'] ) ? sanitize_key( $_POST['_iibpr_aula_tipo'] ) : 'video';
+        update_post_meta( $post_id, '_iibpr_aula_tipo', in_array( $tipo_in, $tipos_ok, true ) ? $tipo_in : 'video' );
+        update_post_meta( $post_id, '_iibpr_aula_quiz', isset( $_POST['_iibpr_aula_quiz'] ) ? sanitize_textarea_field( $_POST['_iibpr_aula_quiz'] ) : '' );
+        update_post_meta( $post_id, '_iibpr_aula_aovivo_data', isset( $_POST['_iibpr_aula_aovivo_data'] ) ? sanitize_text_field( $_POST['_iibpr_aula_aovivo_data'] ) : '' );
+        update_post_meta( $post_id, '_iibpr_aula_aovivo_replay', isset( $_POST['_iibpr_aula_aovivo_replay'] ) ? esc_url_raw( $_POST['_iibpr_aula_aovivo_replay'] ) : '' );
         update_post_meta( $post_id, '_iibpr_aula_free_preview', isset( $_POST['_iibpr_aula_free_preview'] ) ? '1' : '0' );
     }
 

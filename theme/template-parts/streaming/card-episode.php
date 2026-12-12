@@ -16,6 +16,13 @@ $thumb = has_post_thumbnail( $aula_id ) ? get_the_post_thumbnail_url( $aula_id, 
     <div class="iibpr-card-frame relative aspect-video rounded-xl overflow-hidden bg-neutral-800 transition-transform duration-300 group-hover:scale-[1.045] group-hover:-translate-y-0.5 shadow-lg">
         <?php if ( $thumb ) : ?>
             <img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $aula_id ) ); ?>" loading="lazy" class="w-full h-full object-cover">
+        <?php else :
+            $tipo_info = function_exists( 'iibpr_lesson_types' ) ? iibpr_lesson_types() : array();
+            $tp = function_exists( 'iibpr_lesson_type' ) ? iibpr_lesson_type( $aula_id ) : 'video'; ?>
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-white/90" style="background:linear-gradient(135deg,#0c3b1f,#2f8a3f)">
+                <?php iibpr_icon( isset( $tipo_info[ $tp ] ) ? $tipo_info[ $tp ][1] : 'play', 'w-8 h-8' ); ?>
+                <span class="text-[11px] uppercase tracking-wider"><?php echo esc_html( isset( $tipo_info[ $tp ] ) ? $tipo_info[ $tp ][0] : 'Aula' ); ?></span>
+            </div>
         <?php endif; ?>
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">

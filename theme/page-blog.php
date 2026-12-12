@@ -20,13 +20,16 @@ $posts_query = new WP_Query( array(
 	$img     = get_template_directory_uri() . '/images/';
 	$hero_bg = iibpr_get( 'iibpr_blog_hero_bg' );
 	?>
-	<section id="blog-hero" class="py-20 px-4 md:px-8 text-white text-center -mt-[72px] pt-[92px] relative overflow-hidden"
-	         style="background-image: linear-gradient(135deg, rgba(64,72,86,0.88) 0%, rgba(58,90,42,0.82) 100%), url('<?php echo $hero_bg ? esc_url( $hero_bg ) : esc_url( $img . 'acao-grupo-2.jpg' ); ?>'); background-size: cover; background-position: center;">
-		<div class="max-w-4xl mx-auto relative z-10">
-			<h1 class="text-4xl md:text-5xl font-extrabold mb-4 page-hero-title"><?php echo esc_html( iibpr_get( 'iibpr_blog_hero_title', 'Blog' ) ); ?></h1>
-			<p class="text-xl opacity-90 page-hero-subtitle"><?php echo esc_html( iibpr_get( 'iibpr_blog_hero_subtitle', 'Artigos, novidades e reflexões sobre psicomotricidade relacional.' ) ); ?></p>
-		</div>
-	</section>
+	<?php
+	get_template_part( 'template-parts/page-hero', null, array(
+		'id'        => 'blog-hero',
+		'modelo'    => 'foto',
+		'etiqueta'  => 'Blog',
+		'titulo'    => iibpr_get( 'iibpr_blog_hero_title', 'Blog' ),
+		'subtitulo' => iibpr_get( 'iibpr_blog_hero_subtitle', 'Artigos, novidades e reflexões sobre psicomotricidade relacional.' ),
+		'foto'      => ( iibpr_get( 'iibpr_blog_hero_bg' ) ?: $img . 'acao-grupo-2.jpg' ),
+	) );
+	?>
 
 	<section class="section-padding bg-warm-white">
 		<div class="container-narrow">

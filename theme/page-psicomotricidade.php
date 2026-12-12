@@ -11,13 +11,16 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 <main id="main" class="site-main">
 
 	<!-- Hero -->
-	<section id="prp-hero" class="py-20 px-4 md:px-8 text-white text-center -mt-[72px] pt-[92px] relative overflow-hidden"
-	         style="background-image: linear-gradient(135deg, rgba(64,72,86,0.88) 0%, rgba(58,90,42,0.82) 100%), url('<?php echo $hero_bg ? esc_url( $hero_bg ) : esc_url( $img . 'services-banner.jpg' ); ?>'); background-size: cover; background-position: center;">
-		<div class="max-w-4xl mx-auto relative z-10">
-			<h1 class="text-4xl md:text-5xl font-extrabold mb-4 page-hero-title"><?php echo esc_html( iibpr_get( 'iibpr_prp_hero_title', 'O que é Psicomotricidade Relacional Psicodinâmica?' ) ); ?></h1>
-			<p class="text-xl opacity-90 page-hero-subtitle"><?php echo esc_html( iibpr_get( 'iibpr_prp_hero_subtitle', 'O estudo do Ser Humano através do seu corpo em movimento e em relação ao seu mundo interno e externo.' ) ); ?></p>
-		</div>
-	</section>
+	<?php
+	get_template_part( 'template-parts/page-hero', null, array(
+		'id'        => 'prp-hero',
+		'modelo'    => 'foto',
+		'etiqueta'  => 'Psicomotricidade',
+		'titulo'    => iibpr_get( 'iibpr_prp_hero_title', 'O que é Psicomotricidade Relacional Psicodinâmica?' ),
+		'subtitulo' => iibpr_get( 'iibpr_prp_hero_subtitle', 'O estudo do Ser Humano através do seu corpo em movimento e em relação ao seu mundo interno e externo.' ),
+		'foto'      => ( iibpr_get( 'iibpr_prp_hero_bg' ) ?: $img . 'acao-movimento-3.jpg' ),
+	) );
+	?>
 
 	<!-- Conceito / O que é PRP -->
 	<section id="prp-conceito" class="py-20 px-4 md:px-8 bg-white">

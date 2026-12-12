@@ -65,7 +65,7 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 				</div>
 				<div class="md:col-span-2 grid grid-cols-2 gap-3">
 					<?php
-					$wwd_img_defaults = array( 'acao-movimento-1.jpg', 'acao-grupo-2.jpg', 'acao-formacao-2.jpg', 'bg-criancas.jpg' );
+					$wwd_img_defaults = array( 'acao-movimento-2.jpg', 'acao-grupo-2.jpg', 'acao-formacao-2.jpg', 'acao-grupo-4.jpg' );
 					$wwd_img_alts     = array( 'Vivência corporal', 'Atividade em grupo', 'Formação', 'Crianças' );
 					for ( $wi = 1; $wi <= 4; $wi++ ) :
 						$wi_src = iibpr_get( "iibpr_sobre_wwd_image_{$wi}" );
@@ -147,7 +147,7 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 					<div class="h-72 overflow-hidden">
 						<img src="<?php echo $f_photo ? esc_url( $f_photo ) : esc_url( $img . $f_photo_defaults[ $fi ] ); ?>"
 						     alt="<?php echo esc_attr( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?>"
-						     class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" loading="lazy">
+						     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position:50% 30%" loading="lazy">
 					</div>
 					<div class="p-8">
 						<h3 class="text-xl font-bold text-gray-900"><?php echo esc_html( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?></h3>

@@ -19,7 +19,8 @@ get_header(); ?>
 		'etiqueta'  => 'Pesquisa',
 		'titulo'    => iibpr_get( 'iibpr_pesquisa_hero_title', 'Pesquisa Científica' ),
 		'subtitulo' => iibpr_get( 'iibpr_pesquisa_hero_subtitle', 'Contribuições para o avanço da psicomotricidade relacional no Brasil e no mundo.' ),
-		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acao-grupo-6.jpg' ),
+		'foto_foco' => '30% 30%',
+		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acao-movimento-6.jpg' ),
 	) );
 	?>
 
@@ -62,7 +63,7 @@ get_header(); ?>
 					<!-- Photo -->
 					<div class="h-72 overflow-hidden bg-gray-200">
 						<img src="<?php echo esc_url( $researcher['photo'] ); ?>" alt="<?php echo esc_attr( $researcher['name'] ); ?>"
-						     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+						     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position:50% 30%" loading="lazy">
 					</div>
 
 					<!-- Content -->

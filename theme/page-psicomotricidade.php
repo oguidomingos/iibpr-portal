@@ -18,7 +18,8 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 		'etiqueta'  => 'Psicomotricidade',
 		'titulo'    => iibpr_get( 'iibpr_prp_hero_title', 'O que é Psicomotricidade Relacional Psicodinâmica?' ),
 		'subtitulo' => iibpr_get( 'iibpr_prp_hero_subtitle', 'O estudo do Ser Humano através do seu corpo em movimento e em relação ao seu mundo interno e externo.' ),
-		'foto'      => ( iibpr_get( 'iibpr_prp_hero_bg' ) ?: $img . 'acao-movimento-3.jpg' ),
+		'foto_foco' => '50% 30%',
+		'foto'      => ( iibpr_get( 'iibpr_prp_hero_bg' ) ?: $img . 'acao-movimento-4.jpg' ),
 	) );
 	?>
 
@@ -59,7 +60,7 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 				<h2 class="text-3xl font-extrabold text-gray-900 mt-2 section-heading"><?php echo esc_html( iibpr_get( 'iibpr_prp_pillars_title', 'Os Três Pilares' ) ); ?></h2>
 			</div>
 			<?php
-			$pillar_img_defaults = array( 1 => 'acao-movimento-1.jpg', 2 => 'acao-grupo-2.jpg', 3 => 'acao-formacao-1.jpg' );
+			$pillar_img_defaults = array( 1 => 'acao-movimento-4.jpg', 2 => 'acao-grupo-2.jpg', 3 => 'acao-formacao-1.jpg' );
 			$pillar_alt_defaults = array( 1 => 'Psicomotricidade', 2 => 'Relacional', 3 => 'Psicodinâmica' );
 			$pillar_text_defaults = array(
 				1 => 'O estudo do ser humano através do corpo em movimento, integrando aspectos motores, cognitivos e afetivos do desenvolvimento.',
@@ -96,7 +97,7 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 				<h2 class="text-3xl font-extrabold text-gray-900 mt-2 section-heading"><?php echo esc_html( iibpr_get( 'iibpr_prp_areas_title', 'Onde Atua a PRP' ) ); ?></h2>
 			</div>
 			<?php
-			$area_img_defaults = array( 1 => 'bg-criancas.jpg', 2 => 'criancas-brincando.jpg', 3 => 'acao-formacao-4.jpg' );
+			$area_img_defaults = array( 1 => 'acao-grupo-5.jpg', 2 => 'criancas-brincando.jpg', 3 => 'acao-formacao-4.jpg' );
 			$area_alt_defaults = array( 1 => 'Educação', 2 => 'Prevenção', 3 => 'Clínica' );
 			$area_text_defaults = array(
 				1 => 'Ampliação do repertório psicomotor e do desenvolvimento integral em contextos escolares e de aprendizagem.',

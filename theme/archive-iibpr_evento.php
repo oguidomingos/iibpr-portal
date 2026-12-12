@@ -17,6 +17,7 @@ get_header(); ?>
 		'etiqueta'  => 'Eventos',
 		'titulo'    => iibpr_get( 'iibpr_archive_evento_hero_title', 'Eventos' ),
 		'subtitulo' => iibpr_get( 'iibpr_archive_evento_hero_subtitle', 'Todos os eventos do IIBPR.' ),
+		'foto_foco' => '50% 30%',
 		'foto'      => ( iibpr_get( 'iibpr_archive_evento_hero_bg' ) ?: $img . 'acao-grupo-5.jpg' ),
 	) );
 	?>

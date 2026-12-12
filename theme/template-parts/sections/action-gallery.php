@@ -5,12 +5,12 @@
 $img_base = get_template_directory_uri() . '/images/';
 $gallery = array(
 	// Só fotos reais (sem flyers datados). A primeira é a grande (2x2). 9 itens = grade fechada em 2, 3 e 4 colunas.
-	array( 'src' => 'acao-formacao-3.jpg',  'alt' => 'Formação presencial',      'pos' => '50% 35%' ),
-	array( 'src' => 'acao-movimento-1.jpg', 'alt' => 'Vivência corporal',        'pos' => '50% 40%' ),
+	array( 'src' => 'acao-formacao-4.jpg',  'alt' => 'Formação presencial',      'pos' => '50% 40%' ),
+	array( 'src' => 'acao-movimento-6.jpg', 'alt' => 'Vivência corporal',        'pos' => '50% 40%' ),
 	array( 'src' => 'acao-movimento-2.jpg', 'alt' => 'Brincar e movimento',      'pos' => '50% 35%' ),
 	array( 'src' => 'acao-grupo-5.jpg',     'alt' => 'Atividade em grupo',       'pos' => '50% 35%' ),
 	array( 'src' => 'acao-grupo-6.jpg',     'alt' => 'Vivência em grupo',        'pos' => '50% 35%' ),
-	array( 'src' => 'acao-movimento-3.jpg', 'alt' => 'Psicomotricidade em ação', 'pos' => '50% 40%' ),
+	array( 'src' => 'acao-movimento-5.jpg', 'alt' => 'Psicomotricidade em ação', 'pos' => '50% 30%' ),
 	array( 'src' => 'acao-movimento-4.jpg', 'alt' => 'Jogo e relação',           'pos' => '50% 40%' ),
 	array( 'src' => 'acao-grupo-1.jpg',     'alt' => 'Formação em grupo',        'pos' => '50% 30%' ),
 	array( 'src' => 'acao-grupo-2.jpg',     'alt' => 'Momento de grupo',         'pos' => '50% 30%' ),

@@ -38,7 +38,7 @@ get_header(); ?>
 			$researchers = array(
 				array(
 					'name'        => 'Dra. Fabiane Alves Crispim',
-					'role'        => 'Fundadora e Pesquisadora-Chefe',
+					'role'        => 'Cofundadora e Coordenadora Acadêmica',
 					'photo'       => iibpr_get( 'iibpr_founder_1_photo' ) ?: $img . 'fabiane2.png',
 					'education'   => 'Pedagogia • Psicopedagogia • Mestrado em Psicomotricidade (Universidade de Évora, Portugal)',
 					'research'    => 'Psicomotricidade Relacional Psicodinâmica • Desenvolvimento Integral Infantil • Educação Somática',
@@ -47,7 +47,7 @@ get_header(); ?>
 				),
 				array(
 					'name'        => 'Dr. Augusto Parras Albuquerque',
-					'role'        => 'Pesquisador-Colaborador',
+					'role'        => 'Cofundador e Diretor',
 					'photo'       => iibpr_get( 'iibpr_founder_2_photo' ) ?: $img . 'augusto2.jpg',
 					'education'   => 'Educação Física • Mestrado em Educação (UnB) • Doutoramento em Psicomotricidade (Europa)',
 					'research'    => 'Psicomotricidade em Populações Atípicas • Neuroplasticidade Corporal • Intervenção Motora Adaptada',

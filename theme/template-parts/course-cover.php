@@ -63,6 +63,12 @@ if ( $pessoa && 0 === strpos( $pessoa, 'http' ) ) {
 }
 
 $modelo = $photo ? 'b' : 'c';
+// Maior palavra do título define o tamanho: palavras longas (ex.: "Psicomotricidade") cabem sem quebrar no meio.
+$maior = 0;
+foreach ( preg_split( '/\s+/u', $title ) as $palavra ) {
+	$maior = max( $maior, mb_strlen( $palavra ) );
+}
+$escala = $maior >= 16 ? 4.6 : ( $maior >= 13 ? 5.2 : ( $maior >= 11 ? 5.8 : 6.4 ) );
 $etiqueta = trim( $level . ( ( $level && $type ) ? ' · ' : '' ) . $type );
 
 // CSS uma vez por request. Tudo em cqw: a capa escala igual em card, hero e mobile.
@@ -80,7 +86,7 @@ if ( ! $iibpr_cover_css_done ) :
 		.iibpr-cover--hero{aspect-ratio:auto;height:auto;min-height:clamp(300px,38vh,420px);}
 		.iibpr-cover__logo{left:7cqw;top:6.5cqw;height:5.4cqw;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.95;z-index:6}
 		.iibpr-cover__title{left:7cqw;bottom:21cqw;margin:0;z-index:6;font-family:"Playfair Display",ui-serif,Georgia,serif;
-			font-weight:600;font-size:6.4cqw;line-height:1.1;color:#fff;overflow-wrap:break-word;hyphens:auto;
+			font-weight:600;font-size:6.4cqw;line-height:1.1;color:#fff;overflow-wrap:normal;word-break:normal;hyphens:manual;
 			display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.18)}
 		.iibpr-cover__date{left:7cqw;max-width:49cqw;white-space:nowrap;bottom:14.5cqw;z-index:6;font-size:3.1cqw;font-weight:500;opacity:.95;line-height:1}
 		.iibpr-cover__tag{left:7cqw;bottom:6.5cqw;z-index:6;font-size:3cqw;font-weight:500;line-height:1;background:rgba(255,255,255,.2);
@@ -123,7 +129,7 @@ endif;
 
 	<?php if ( $show_title ) : ?>
 		<img class="iibpr-cover__logo" src="<?php echo esc_url( $logo ); ?>" alt="IIBPR">
-		<h3 class="iibpr-cover__title"><?php echo esc_html( $title ); ?></h3>
+		<h3 class="iibpr-cover__title" style="font-size:<?php echo esc_attr( $escala ); ?>cqw"><?php echo esc_html( $title ); ?></h3>
 		<?php if ( $date ) : ?><div class="iibpr-cover__date"><?php echo esc_html( $date ); ?></div><?php endif; ?>
 		<?php if ( $etiqueta ) : ?><div class="iibpr-cover__tag"><?php echo esc_html( $etiqueta ); ?></div><?php endif; ?>
 	<?php else : ?>

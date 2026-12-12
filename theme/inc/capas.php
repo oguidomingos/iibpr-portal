@@ -104,3 +104,48 @@ function iibpr_capa_salvar( $post_id ) {
 	update_post_meta( $post_id, '_iibpr_capa_pessoa', $valor );
 }
 add_action( 'save_post', 'iibpr_capa_salvar' );
+
+
+/** Galeria de fotos do evento (usa a Biblioteca de Mídia). IDs separados por vírgula. */
+function iibpr_evento_galeria_box() {
+	add_meta_box( 'iibpr_evento_galeria', 'Fotos do evento (galeria)', 'iibpr_evento_galeria_cb', 'iibpr_evento', 'normal', 'default' );
+}
+add_action( 'add_meta_boxes', 'iibpr_evento_galeria_box' );
+
+function iibpr_evento_galeria_cb( $post ) {
+	wp_nonce_field( 'iibpr_galeria_nonce', 'iibpr_galeria_nonce_field' );
+	$ids = (string) get_post_meta( $post->ID, '_iibpr_event_gallery', true );
+	echo '<p class="description">Depois que o evento acontece, adicione as fotos aqui. Elas aparecem na página do evento.</p>';
+	echo '<input type="hidden" id="iibpr_event_gallery" name="_iibpr_event_gallery" value="' . esc_attr( $ids ) . '">';
+	echo '<div id="iibpr-gal-prev" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>';
+	echo '<button type="button" class="button" id="iibpr-gal-btn">Escolher fotos</button>';
+	?>
+	<script>
+	(function(){
+		var inp=document.getElementById('iibpr_event_gallery'),prev=document.getElementById('iibpr-gal-prev'),btn=document.getElementById('iibpr-gal-btn');
+		function mostrar(urls){prev.innerHTML='';urls.forEach(function(u){var i=document.createElement('img');i.src=u;i.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:6px';prev.appendChild(i);});}
+		btn.addEventListener('click',function(){
+			var f=wp.media({title:'Fotos do evento',button:{text:'Usar estas fotos'},multiple:true,library:{type:'image'}});
+			f.on('select',function(){var sel=f.state().get('selection').toJSON();inp.value=sel.map(function(a){return a.id}).join(',');mostrar(sel.map(function(a){return (a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url)}));});
+			f.open();
+		});
+	})();
+	</script>
+	<?php
+}
+
+function iibpr_evento_galeria_salvar( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) { return; }
+	if ( ! isset( $_POST['iibpr_galeria_nonce_field'] ) || ! wp_verify_nonce( $_POST['iibpr_galeria_nonce_field'], 'iibpr_galeria_nonce' ) || ! current_user_can( 'edit_post', $post_id ) ) { return; }
+	$ids = isset( $_POST['_iibpr_event_gallery'] ) ? implode( ',', array_filter( array_map( 'absint', explode( ',', wp_unslash( $_POST['_iibpr_event_gallery'] ) ) ) ) ) : '';
+	update_post_meta( $post_id, '_iibpr_event_gallery', $ids );
+}
+add_action( 'save_post_iibpr_evento', 'iibpr_evento_galeria_salvar' );
+
+/** Carrega a Biblioteca de Mídia no editor de eventos. */
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	$s = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $s && 'iibpr_evento' === $s->post_type && in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		wp_enqueue_media();
+	}
+} );

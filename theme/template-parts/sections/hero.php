@@ -20,7 +20,7 @@ $default_images = array(
 $slide_defaults = array(
 	1 => array(
 		'tagline'   => 'Formação · Pesquisa · Extensão',
-		'title'     => 'Instituto Ítalo Brasileiro de Psicologia Relacional',
+		'title'     => 'Instituto Ítalo Brasileiro de Psicologia da Relação',
 		'subtitle'  => 'Formação em psicomotricidade relacional psicodinâmica para profissionais de todas as áreas.',
 		'cutout'    => $capas . 'hero-casal.webp',
 		'desc'      => '',
@@ -115,7 +115,8 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 	.iibpr-hero-content{max-width:560px;}
 	@media (max-width:1023px){
 		.iibpr-hero-inner{padding:0 24px;}
-		.iibpr-hero-cut{opacity:.20;max-width:58%;right:-4%;}
+		.iibpr-hero-cut{opacity:1;max-width:38%;right:1%;}
+		.hero-slide-title{font-size:clamp(28px,5vw,40px);}
 		.iibpr-hero-content{max-width:100%;}
 		.iibpr-hero-textcol{padding:96px 0 44px;}
 		.iibpr-hero-wave{bottom:34px;height:82px;}

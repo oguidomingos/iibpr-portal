@@ -9,9 +9,9 @@ $img_base    = get_template_directory_uri() . '/images/';
 // Icones dos 3 pilares — os MESMOS usados em /psicomotricidade.
 // Default aponta para os uploads ja publicados; sobrescrevivel no Customizer.
 $pillar_icon_defaults = array(
-	1 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-1-clean.png', // Psicomotricidade
-	2 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-2-clean.png', // Relacional
-	3 => 'https://mkt.institutoibpr.com.br/wp-content/uploads/2026/07/icon-4-clean.png', // Psicodinamica
+	1 => $img_base . 'icones/psicomotricidade.webp', // Psicomotricidade
+	2 => $img_base . 'icones/relacional.webp', // Relacional
+	3 => $img_base . 'icones/psicodinamica.webp', // Psicodinamica
 );
 $pillar_images = array(
 	1 => iibpr_get( 'iibpr_pillar_1_image', $pillar_icon_defaults[1] ),

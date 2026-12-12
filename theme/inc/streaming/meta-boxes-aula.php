@@ -201,7 +201,7 @@ function iibpr_user_courses_field( $user ) {
     $enrolled = iibpr_get_user_courses( $user->ID );
     $cursos   = get_posts( array( 'post_type' => 'iibpr_curso', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
 
-    echo '<h2>Cursos liberados (IIBPR)</h2>';
+    echo '<h2 id="iibpr-cursos-liberados">Cursos liberados (IIBPR)</h2>';
     wp_nonce_field( 'iibpr_user_courses_nonce', 'iibpr_user_courses_nonce_field' );
     echo '<table class="form-table"><tr><th>Acesso aos cursos</th><td>';
     if ( $cursos ) {

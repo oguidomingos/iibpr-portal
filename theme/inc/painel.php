@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /** Papel com tudo o que a equipe precisa, sem Plugins/Temas/Ferramentas/Configurações técnicas. */
 function iibpr_registrar_papel_gestor() {
 	if ( get_role( 'iibpr_gestor' ) ) {
-		return;
+		remove_role( 'iibpr_gestor' ); // recria com as permissões atuais (idempotente)
 	}
 	$base = get_role( 'editor' );
 	$caps = $base ? $base->capabilities : array( 'read' => true );
@@ -19,11 +19,18 @@ function iibpr_registrar_papel_gestor() {
 		'manage_woocommerce' => true, 'view_woocommerce_reports' => true,
 		'edit_products' => true, 'edit_others_products' => true, 'publish_products' => true, 'read_private_products' => true,
 		'edit_shop_orders' => true, 'edit_others_shop_orders' => true, 'publish_shop_orders' => true, 'read_private_shop_orders' => true,
+		'read_shop_order' => true, 'edit_shop_order' => true, 'edit_published_shop_orders' => true, 'edit_private_shop_orders' => true,
 		'upload_files' => true,
 	) );
 	add_role( 'iibpr_gestor', 'Gestor IIBPR', $caps );
 }
 add_action( 'init', 'iibpr_registrar_papel_gestor' );
+
+/** URL da lista de pedidos, conforme o armazenamento do WooCommerce (clássico ou HPOS). */
+function iibpr_url_pedidos() {
+	$hpos = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+	return $hpos ? admin_url( 'admin.php?page=wc-orders' ) : admin_url( 'edit.php?post_type=shop_order' );
+}
 
 /** Painel inicial enxuto: só atalhos do que a equipe faz no dia a dia. */
 function iibpr_painel_limpo() {
@@ -45,7 +52,7 @@ function iibpr_painel_atalhos() {
 		array( 'Adicionar aula ou conteúdo', admin_url( 'post-new.php?post_type=iibpr_aula' ), 'Vídeo, áudio, PDF, texto, slides, ao vivo ou quiz.' ),
 		array( 'Montar uma trilha', admin_url( 'post-new.php?post_type=iibpr_trilha' ), 'Cursos em sequência.' ),
 		array( 'Liberar curso para um aluno', admin_url( 'users.php' ), 'Abra o aluno e marque os cursos.' ),
-		array( 'Ver pedidos', admin_url( 'admin.php?page=wc-orders' ), 'Marque "Concluído" quando o pagamento chegar.' ),
+		array( 'Ver pedidos', iibpr_url_pedidos(), 'Marque "Concluído" quando o pagamento chegar.' ),
 		array( 'Editar textos e fotos do site', admin_url( 'customize.php' ), 'Home, rodapé, contatos e menus.' ),
 	);
 	echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">';
@@ -80,3 +87,15 @@ add_filter( 'admin_footer_text', function () {
 	return 'Precisa de ajuda? Veja o Manual do Site ou fale com a Expoente.';
 } );
 add_filter( 'update_footer', '__return_empty_string', 99 );
+
+/**
+ * Cursos, eventos, aulas e trilhas usam o editor clássico: todos os campos (preço, datas, tipo de conteúdo,
+ * capa) ficam visíveis na própria página, sem caixas recolhidas. Artigos do blog seguem no editor de blocos.
+ */
+function iibpr_editor_classico( $usa_blocos, $post_type ) {
+	if ( in_array( $post_type, array( 'iibpr_curso', 'iibpr_evento', 'iibpr_aula', 'iibpr_trilha', 'iibpr_depoimento', 'iibpr_equipe' ), true ) ) {
+		return false;
+	}
+	return $usa_blocos;
+}
+add_filter( 'use_block_editor_for_post_type', 'iibpr_editor_classico', 10, 2 );

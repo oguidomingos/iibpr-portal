@@ -20,7 +20,7 @@ get_header(); ?>
 		'titulo'    => iibpr_get( 'iibpr_pesquisa_hero_title', 'Pesquisa Científica' ),
 		'subtitulo' => iibpr_get( 'iibpr_pesquisa_hero_subtitle', 'Contribuições para o avanço da psicomotricidade relacional no Brasil e no mundo.' ),
 		'foto_foco' => '30% 30%',
-		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acao-movimento-6.jpg' ),
+		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acoes/hero-pesquisa.jpg' ),
 	) );
 	?>
 

@@ -119,6 +119,8 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 .iibpr-founder-card{background:linear-gradient(145deg,#f0faec 0%,#dcefd3 55%,#c9e6bd 100%);border:1px solid rgba(108,179,80,.35);position:relative}
 .iibpr-founder-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("<?php echo esc_url( $img . 'brand/texture-1.png' ); ?>");background-size:230px}
 .iibpr-founder-card>div{position:relative}
+.iibpr-founder-foto{height:380px;overflow:hidden;background:#d9d9dc}
+.iibpr-founder-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .iibpr-founder-card .text-gray-600{color:#31533a}
 .iibpr-founder-card .text-gray-400{color:#5d8062}
 </style>
@@ -151,10 +153,10 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 					$f_photo_defaults = array( 1 => 'fabiane2.png', 2 => 'augusto2.jpg' );
 				?>
 				<div class="iibpr-founder-card rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
-					<div class="h-72 overflow-hidden flex items-end justify-center bg-gradient-to-br from-[#eef8e9] to-[#cde9c2]">
+					<div class="iibpr-founder-foto">
 						<img src="<?php echo $f_photo ? esc_url( $f_photo ) : esc_url( $img . $f_photo_defaults[ $fi ] ); ?>"
 						     alt="<?php echo esc_attr( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?>"
-						     class="max-h-full w-auto max-w-[88%] object-contain object-bottom hover:scale-105 transition-transform duration-500" style="object-position:50% 100%" loading="lazy">
+						     loading="lazy">
 					</div>
 					<div class="p-8">
 						<h3 class="text-xl font-bold text-gray-900"><?php echo esc_html( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?></h3>

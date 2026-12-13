@@ -21,8 +21,8 @@ get_header(); ?>
 		'etiqueta'  => 'Cursos',
 		'titulo'    => iibpr_get( 'iibpr_cursos_hero_title', 'Nossos Cursos' ),
 		'subtitulo' => iibpr_get( 'iibpr_cursos_hero_subtitle', 'Formações em psicomotricidade relacional para profissionais de todas as áreas.' ),
-		'foto_foco' => '50% 30%',
-		'foto'      => ( iibpr_get( 'iibpr_cursos_hero_bg' ) ?: $img . 'acao-formacao-1.jpg' ),
+		'foto_foco' => '50% 10%',
+		'foto'      => ( iibpr_get( 'iibpr_cursos_hero_bg' ) ?: $img . 'acoes/hero-cursos.jpg' ),
 	) );
 	?>
 

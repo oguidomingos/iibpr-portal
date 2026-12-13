@@ -19,7 +19,7 @@ $hero_bg = iibpr_get( 'iibpr_prp_hero_bg' );
 		'titulo'    => iibpr_get( 'iibpr_prp_hero_title', 'O que é Psicomotricidade Relacional Psicodinâmica?' ),
 		'subtitulo' => iibpr_get( 'iibpr_prp_hero_subtitle', 'O estudo do Ser Humano através do seu corpo em movimento e em relação ao seu mundo interno e externo.' ),
 		'foto_foco' => '50% 30%',
-		'foto'      => ( iibpr_get( 'iibpr_prp_hero_bg' ) ?: $img . 'acao-movimento-4.jpg' ),
+		'foto'      => ( iibpr_get( 'iibpr_prp_hero_bg' ) ?: $img . 'acoes/hero-psico.jpg' ),
 	) );
 	?>
 

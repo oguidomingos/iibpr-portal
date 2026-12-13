@@ -31,7 +31,11 @@ function iibpr_capa_recortes() {
  * Imagem destacada = modelo B (foto inteira). Sem imagem = modelo C com a pessoa escolhida.
  */
 function iibpr_capa_args( $post_id, array $extra = array() ) {
-	$foto = get_the_post_thumbnail_url( $post_id, 'large' );
+	// Curso, evento, aula e trilha SEMPRE usam o modelo C (pessoa recortada sobre a capa-base verde), mesmo com imagem
+	// destacada (costuma ser uma arte antiga e o véu do modelo B escurecia tudo). O modelo B fica para posts.
+	$tipo = get_post_type( $post_id );
+	$so_c = in_array( $tipo, array( 'iibpr_curso', 'iibpr_evento', 'iibpr_aula', 'iibpr_trilha' ), true );
+	$foto = $so_c ? '' : get_the_post_thumbnail_url( $post_id, 'large' );
 	return array_merge( array(
 		'title'  => get_the_title( $post_id ),
 		'photo'  => $foto ? $foto : '',

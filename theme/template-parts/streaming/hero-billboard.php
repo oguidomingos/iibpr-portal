@@ -16,7 +16,7 @@ if ( ! $hero && has_post_thumbnail( $curso_id ) ) {
 $excerpt = get_the_excerpt( $curso_id );
 ?>
 <?php $capas_url = get_template_directory_uri() . '/images/capas/'; ?>
-<style>.iibpr-billboard__pessoa{display:none;position:absolute;right:2rem;bottom:0;height:92%;width:auto}@media(min-width:768px){.iibpr-billboard__pessoa{display:block}}</style>
+<style>.iibpr-billboard__pessoa{display:none;position:absolute;right:2rem;bottom:0;height:86%;max-height:86%;width:auto;max-width:45%;object-fit:contain;object-position:bottom right}@media(min-width:768px){.iibpr-billboard__pessoa{display:block}}</style>
 <section class="iibpr-billboard relative rounded-2xl overflow-hidden min-h-[300px] sm:min-h-[380px] md:min-h-[460px] flex items-end"
          style="background:#0c3b1f url('<?php echo esc_url( $hero ? $hero : $capas_url . 'hero-gradiente.jpg' ); ?>') center/cover;">
     <?php if ( ! $hero ) : ?>

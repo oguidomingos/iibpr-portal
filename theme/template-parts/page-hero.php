@@ -49,10 +49,17 @@ if ( ! $iibpr_hero_css ) :
 		.iibpr-hero--texto .iibpr-hero__in{align-items:center;text-align:center}
 		.iibpr-hero--texto .iibpr-hero__tag,.iibpr-hero--texto .iibpr-hero__cta{align-self:center}
 		@media (max-width:767px){
-			.iibpr-hero__in{min-height:0;padding:36px 24px 40px}
-			.iibpr-hero__casal{position:relative;right:auto;display:block;height:240px;margin:-8px auto 0}
+			/* mobile: foto inteira no topo (proporção próxima da original, sem máscara) e texto abaixo, sobre o verde da marca */
+			.iibpr-hero--foto{display:flex;flex-direction:column}
+			.iibpr-hero--foto .iibpr-hero__foto{order:1;position:relative;width:calc(100% - 32px);height:230px;margin:14px 16px 0;border-radius:16px;
+				-webkit-mask-image:none;mask-image:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+			.iibpr-hero--foto .iibpr-hero__in{order:2}
+			.iibpr-hero__in{min-height:0;padding:26px 24px 36px;gap:12px}
+			.iibpr-hero__title{font-size:30px}
+			.iibpr-hero__sub{font-size:16px}
+			.iibpr-hero--texto .iibpr-hero__in{padding-top:44px}
+			.iibpr-hero__casal{position:relative;right:auto;display:block;height:280px;margin:-4px auto 0}
 			.iibpr-hero--casal .iibpr-hero__in{padding-bottom:0}
-			.iibpr-hero__foto{position:relative;width:100%;height:200px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%);mask-image:linear-gradient(to bottom,transparent 0,#000 40%)}
 		}
 	</style>
 <?php endif; ?>

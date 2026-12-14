@@ -127,11 +127,11 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 	@media (max-width:768px){
 		.hero-carousel .carousel-track{align-items:stretch;}
 		.hero-carousel .carousel-slide{display:block;}
-		.iibpr-hero-slide{display:block !important;min-height:700px !important;}
+		.iibpr-hero-slide{display:block !important;min-height:760px !important;}
 		.iibpr-hero-bg{background:linear-gradient(115deg,#0a4a3b 0%,#1f6e35 55%,#3f9a2f 100%);}
 		.iibpr-hero-tex{opacity:.4;background-size:260px auto;background-repeat:repeat;}
 		.iibpr-hero-wave{display:none;}
-		.iibpr-hero-inner{display:block;position:relative;min-height:700px !important;padding:0 22px;}
+		.iibpr-hero-inner{display:block;position:relative;min-height:760px !important;padding:0 22px;}
 		.iibpr-hero-textcol{padding:104px 0 0 !important;max-width:100%;}
 		.iibpr-hero-textcol .inline-block{margin-bottom:16px;font-size:13px;padding:6px 16px;}
 		.hero-slide-title{font-size:30px;line-height:1.15;margin-bottom:12px;}
@@ -140,7 +140,7 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 		.hero-carousel .hero-cta-primary,.hero-carousel .hero-cta-secondary{padding:11px 20px;font-size:14px;width:auto;display:inline-block;}
 		/* recorte: base da tela, centralizado, sem sobrepor o texto */
 		img.iibpr-hero-cut{position:absolute !important;left:50%;right:auto !important;bottom:0;transform:translateX(-50%);
-			height:290px !important;width:auto !important;max-width:88% !important;max-height:none !important;
+			height:350px !important;width:auto !important;max-width:94% !important;max-height:none !important;
 			object-fit:contain;object-position:bottom center;opacity:1 !important;z-index:3;}
 		.hero-carousel .carousel-slide > .iibpr-hero-slide > img:not(.iibpr-hero-cut){opacity:.35;}
 		.iibpr-hero-dots{bottom:14px;z-index:20;}

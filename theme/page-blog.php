@@ -28,7 +28,7 @@ $posts_query = new WP_Query( array(
 		'titulo'    => iibpr_get( 'iibpr_blog_hero_title', 'Blog' ),
 		'subtitulo' => iibpr_get( 'iibpr_blog_hero_subtitle', 'Artigos, novidades e reflexões sobre psicomotricidade relacional.' ),
 		'foto_foco' => '50% 30%',
-		'foto'      => ( iibpr_get( 'iibpr_blog_hero_bg' ) ?: $img . 'acoes/hero-blog.jpg' ),
+		'foto'      => ( iibpr_get( 'iibpr_blog_hero_bg' ) ?: $img . 'acoes/galeria-09-plateia-ativa.jpg' ),
 	) );
 	?>
 

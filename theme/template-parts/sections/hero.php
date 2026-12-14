@@ -20,8 +20,8 @@ $default_images = array(
 $slide_defaults = array(
 	1 => array(
 		'tagline'   => 'Formação · Pesquisa · Extensão',
-		'title'     => 'Instituto Ítalo Brasileiro de Psicologia Relacional',
-		'subtitle'  => 'Formação reconhecida em psicomotricidade relacional psicodinâmica para profissionais de todas as áreas.',
+		'title'     => 'Instituto Ítalo Brasileiro de Psicologia da Relação',
+		'subtitle'  => 'Formação em psicomotricidade relacional psicodinâmica para profissionais de todas as áreas.',
 		'cutout'    => $capas . 'hero-casal.webp',
 		'desc'      => '',
 		'cta_label' => 'Conheça o IIBPR',
@@ -32,12 +32,12 @@ $slide_defaults = array(
 	2 => array(
 		'tagline'   => 'Inscrições abertas',
 		'title'     => 'Formação em Psicomotricidade Relacional',
-		'subtitle'  => 'Turmas presenciais e online, com certificado. Conheça as próximas datas e garanta a sua vaga.',
+		'subtitle'  => 'Turmas presenciais e online, com certificado. Veja as próximas datas e faça a sua inscrição.',
 		'cutout'    => $capas . 'pessoa-2850.webp',
 		'desc'      => '',
-		'cta_label' => 'Quero Garantir Minha Vaga',
+		'cta_label' => 'Quero minha vaga',
 		'cta_url'   => '/cursos',
-		'sec_label' => 'Conheça os Cursos',
+		'sec_label' => 'Ver cursos',
 		'sec_url'   => '/cursos',
 	),
 	3 => array(
@@ -115,63 +115,35 @@ $autoplay = absint( iibpr_get( 'iibpr_hero_autoplay', 6000 ) );
 	.iibpr-hero-content{max-width:560px;}
 	@media (max-width:1023px){
 		.iibpr-hero-inner{padding:0 24px;}
-		.iibpr-hero-cut{opacity:.20;max-width:58%;right:-4%;}
+		.iibpr-hero-cut{opacity:1;max-width:38%;right:1%;}
+		.hero-slide-title{font-size:clamp(28px,5vw,40px);}
 		.iibpr-hero-content{max-width:100%;}
 		.iibpr-hero-textcol{padding:96px 0 44px;}
 		.iibpr-hero-wave{bottom:34px;height:82px;}
 	}
 
-	/* ==========================================================
-	   HERO MOBILE (<=768px) — 100svh, TEXTO em cima (fundo verde
-	   da marca) e FOTO/RECORTE sempre ABAIXO, sem sobreposicao.
-	   Autossuficiente: nao depende do Custom CSS ao vivo.
-	   ========================================================== */
+	/* HERO MOBILE (<=768px): mesmo fundo continuo do desktop (gradiente + padrao),
+	   texto no topo e recorte das pessoas ancorado na base, cortado pela borda como no desktop. */
 	@media (max-width:768px){
 		.hero-carousel .carousel-track{align-items:stretch;}
-		.hero-carousel .carousel-slide{display:flex;flex-direction:column;
-			height:100vh;height:100svh;min-height:0 !important;background:#0a3a38;}
-		.iibpr-hero-slide{
-			display:flex !important;flex-direction:column;align-items:stretch !important;
-			flex:1 1 auto;height:100%;min-height:0 !important;
-			background:linear-gradient(160deg,#0a3a38 0%,#14432a 46%,#2e7d32 100%);
-		}
-		/* metade superior: fundo verde da marca + textura */
-		.iibpr-hero-bg{inset:0;bottom:52vh;bottom:52svh;
-			background:linear-gradient(160deg,#0a3a38 0%,#14432a 46%,#2e7d32 100%);}
-		.iibpr-hero-tex{inset:0;bottom:52vh;bottom:52svh;background-size:220px auto;}
+		.hero-carousel .carousel-slide{display:block;}
+		.iibpr-hero-slide{display:block !important;min-height:760px !important;}
+		.iibpr-hero-bg{background:linear-gradient(115deg,#0a4a3b 0%,#1f6e35 55%,#3f9a2f 100%);}
+		.iibpr-hero-tex{opacity:.4;background-size:260px auto;background-repeat:repeat;}
 		.iibpr-hero-wave{display:none;}
-
-		/* bloco de texto: primeiro (topo) */
-		.iibpr-hero-inner{order:1;flex:1 1 auto;min-height:0 !important;
-			display:flex;flex-direction:column;justify-content:flex-start;
-			padding:88px 20px 16px;max-width:100%;overflow:hidden;}
-		.iibpr-hero-textcol{order:1;padding:0 !important;max-width:100%;}
-
-		/* FOTO de fundo (hero-slide-N.jpg) vira bloco normal na metade inferior */
-		.hero-carousel .carousel-slide img:not(.iibpr-hero-cut){
-			position:relative !important;inset:auto !important;order:2;
-			flex:0 0 auto;width:100% !important;min-height:0 !important;
-			height:52vh !important;height:52svh !important;
-			object-fit:cover !important;object-position:center top !important;
-			opacity:1 !important;z-index:1;display:block;}
-
-		/* RECORTE (cutout): deixa de ser absolute e vai para a metade inferior */
-		img.iibpr-hero-cut{position:static !important;order:2;display:block;
-			margin:auto auto 0 !important;align-self:center;
-			height:auto !important;width:auto !important;
-			max-width:86% !important;max-height:48vh !important;max-height:48svh !important;
-			object-fit:contain;object-position:bottom;opacity:1 !important;
-			filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));}
-
-		/* tipografia e CTAs compactos */
-		.hero-slide-title{font-size:26px;line-height:1.2;margin-bottom:8px;}
-		.hero-slide-subtitle{font-size:14px;line-height:1.45;margin-bottom:4px;}
-		.hero-carousel .hero-cta-primary,
-		.hero-carousel .hero-cta-secondary{padding:10px 18px;font-size:14px;width:auto;display:inline-block;}
-		.hero-carousel .carousel-slide .flex.gap-4{flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:14px;}
-
-		/* dots dentro do hero, sem faixa morta; setas ocultas */
-		.iibpr-hero-dots{bottom:16px;}
+		.iibpr-hero-inner{display:block;position:relative;min-height:760px !important;padding:0 22px;}
+		.iibpr-hero-textcol{padding:104px 0 0 !important;max-width:100%;}
+		.iibpr-hero-textcol .inline-block{margin-bottom:16px;font-size:13px;padding:6px 16px;}
+		.hero-slide-title{font-size:30px;line-height:1.15;margin-bottom:12px;}
+		.hero-slide-subtitle{font-size:15px;line-height:1.5;margin-bottom:0;max-width:92%;}
+		.hero-carousel .carousel-slide .flex.gap-4{flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:20px;}
+		.hero-carousel .hero-cta-primary,.hero-carousel .hero-cta-secondary{padding:11px 20px;font-size:14px;width:auto;display:inline-block;}
+		/* recorte: base da tela, centralizado, sem sobrepor o texto */
+		img.iibpr-hero-cut{position:absolute !important;left:50%;right:auto !important;bottom:0;transform:translateX(-50%);
+			height:350px !important;width:auto !important;max-width:94% !important;max-height:none !important;
+			object-fit:contain;object-position:bottom center;opacity:1 !important;z-index:3;}
+		.hero-carousel .carousel-slide > .iibpr-hero-slide > img:not(.iibpr-hero-cut){opacity:.35;}
+		.iibpr-hero-dots{bottom:14px;z-index:20;}
 		.carousel-btn-prev,.carousel-btn-next{display:none !important;}
 	}
 </style>

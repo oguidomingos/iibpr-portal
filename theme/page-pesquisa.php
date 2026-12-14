@@ -20,7 +20,7 @@ get_header(); ?>
 		'titulo'    => iibpr_get( 'iibpr_pesquisa_hero_title', 'Pesquisa Científica' ),
 		'subtitulo' => iibpr_get( 'iibpr_pesquisa_hero_subtitle', 'Contribuições para o avanço da psicomotricidade relacional no Brasil e no mundo.' ),
 		'foto_foco' => '30% 30%',
-		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acao-movimento-6.jpg' ),
+		'foto'      => ( iibpr_get( 'iibpr_pesquisa_hero_bg' ) ?: $img . 'acoes/hero-pesquisa.jpg' ),
 	) );
 	?>
 
@@ -38,16 +38,16 @@ get_header(); ?>
 			$researchers = array(
 				array(
 					'name'        => 'Dra. Fabiane Alves Crispim',
-					'role'        => 'Fundadora e Pesquisadora-Chefe',
+					'role'        => 'Cofundadora e Coordenadora Acadêmica',
 					'photo'       => iibpr_get( 'iibpr_founder_1_photo' ) ?: $img . 'fabiane2.png',
 					'education'   => 'Pedagogia • Psicopedagogia • Mestrado em Psicomotricidade (Universidade de Évora, Portugal)',
 					'research'    => 'Psicomotricidade Relacional Psicodinâmica • Desenvolvimento Integral Infantil • Educação Somática',
-					'bio'         => 'Com mais de 19 anos dedicados ao estudo e desenvolvimento da Psicomotricidade Relacional, Fabiane é referência na região Centro-Oeste. Sua pesquisa integra saberes da educação, psicologia e neurociência para propor intervenções baseadas em evidências científicas.',
+					'bio'         => 'Com mais de 19 anos dedicados ao estudo e desenvolvimento da Psicomotricidade Relacional, Fabiane atua há anos na região Centro-Oeste. Sua pesquisa integra saberes da educação, psicologia e neurociência para propor intervenções baseadas em evidências científicas.',
 					'lattes'      => 'https://lattes.cnpq.br/',
 				),
 				array(
 					'name'        => 'Dr. Augusto Parras Albuquerque',
-					'role'        => 'Pesquisador-Colaborador',
+					'role'        => 'Cofundador e Diretor',
 					'photo'       => iibpr_get( 'iibpr_founder_2_photo' ) ?: $img . 'augusto2.jpg',
 					'education'   => 'Educação Física • Mestrado em Educação (UnB) • Doutoramento em Psicomotricidade (Europa)',
 					'research'    => 'Psicomotricidade em Populações Atípicas • Neuroplasticidade Corporal • Intervenção Motora Adaptada',

@@ -36,30 +36,7 @@ get_header(); ?>
 
         <!-- Player + info -->
         <div>
-            <div class="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/10">
-                <?php if ( $is_file ) : ?>
-                    <?php
-                    $vtype = 'video/mp4';
-                    if ( preg_match( '#\.webm(\?.*)?$#i', $video_id ) ) { $vtype = 'video/webm'; }
-                    elseif ( preg_match( '#\.ogg(\?.*)?$#i', $video_id ) ) { $vtype = 'video/ogg'; }
-                    ?>
-                    <video id="iibpr-player-video" controls playsinline preload="metadata"
-                           class="w-full h-full" style="background:#000;">
-                        <source src="<?php echo esc_url( $video_id ); ?>" type="<?php echo esc_attr( $vtype ); ?>">
-                    </video>
-                <?php elseif ( $embed ) : ?>
-                    <iframe id="iibpr-player"
-                            src="<?php echo esc_url( $embed ); ?>"
-                            loading="lazy"
-                            style="border:0;width:100%;height:100%;"
-                            allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
-                            allowfullscreen></iframe>
-                <?php else : ?>
-                    <div class="flex items-center justify-center h-full text-neutral-400 text-center p-8">
-                        Vídeo ainda não configurado para esta aula.
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php echo iibpr_render_lesson_stage( $aula_id ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
             <div class="mt-6 md:mt-8">
                 <?php if ( $curso_id ) : ?>

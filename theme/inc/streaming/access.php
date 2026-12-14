@@ -44,14 +44,22 @@ function iibpr_user_has_course( $user_id, $curso_id ) {
         return true;
     }
 
-    // Fallback: compra concluída no WooCommerce.
-    if ( function_exists( 'wc_customer_bought_product' ) ) {
+    // Fallback: pedido pago no WooCommerce. Só vale pedido CONCLUÍDO, ou "processando" pago por gateway automático
+    // (Mercado Pago). "Processando" do pagamento combinado (cod) NÃO libera: a equipe precisa marcar Concluído.
+    if ( function_exists( 'wc_get_orders' ) ) {
         $product_id = (int) get_post_meta( $curso_id, '_iibpr_course_wc_product_id', true );
         if ( $product_id ) {
-            $user  = get_user_by( 'id', $user_id );
-            $email = $user ? $user->user_email : '';
-            if ( wc_customer_bought_product( $email, $user_id, $product_id ) ) {
-                return true;
+            $pedidos = wc_get_orders( array( 'customer_id' => $user_id, 'status' => array( 'completed', 'processing' ), 'limit' => 50 ) );
+            foreach ( $pedidos as $pedido ) {
+                $automatico = 'cod' !== $pedido->get_payment_method();
+                if ( 'completed' !== $pedido->get_status() && ! $automatico ) {
+                    continue;
+                }
+                foreach ( $pedido->get_items() as $item ) {
+                    if ( (int) $item->get_product_id() === $product_id ) {
+                        return true;
+                    }
+                }
             }
         }
     }

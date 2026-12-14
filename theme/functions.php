@@ -73,9 +73,29 @@ function iibpr_scripts() {
             $stream_cfg['resumeAt'] = isset( $prog['seconds'] ) ? (float) $prog['seconds'] : 0;
         }
         wp_localize_script( 'iibpr-streaming', 'iibprStream', $stream_cfg );
+        wp_enqueue_script( 'iibpr-aula-front', get_template_directory_uri() . '/js/aula-front.js', array( 'iibpr-streaming' ), filemtime( get_template_directory() . '/js/aula-front.js' ), true );
     }
 }
 add_action( 'wp_enqueue_scripts', 'iibpr_scripts' );
+
+/** Editor de Aula: Biblioteca de Mídia + alternância de campos por tipo. */
+function iibpr_admin_aula_assets( $hook ) {
+    if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+        return;
+    }
+    $screen = get_current_screen();
+    if ( ! $screen || 'iibpr_aula' !== $screen->post_type ) {
+        return;
+    }
+    wp_enqueue_media();
+    wp_enqueue_script( 'iibpr-admin-aula', get_template_directory_uri() . '/js/admin-aula.js', array(), filemtime( get_template_directory() . '/js/admin-aula.js' ), true );
+    $ajuda = array();
+    foreach ( iibpr_lesson_types() as $slug => $info ) {
+        $ajuda[ $slug ] = $info[2];
+    }
+    wp_localize_script( 'iibpr-admin-aula', 'iibprAula', array( 'ajuda' => $ajuda ) );
+}
+add_action( 'admin_enqueue_scripts', 'iibpr_admin_aula_assets' );
 
 /* --------------------------------------------------
    3. WIDGETS / SIDEBAR
@@ -120,6 +140,10 @@ require __DIR__ . '/inc/capas.php';
 // Streaming / Área de membros (Netflix)
 require __DIR__ . '/inc/streaming/icons.php';
 require __DIR__ . '/inc/streaming/cpt-aula.php';
+require __DIR__ . '/inc/streaming/tipos.php';
+require __DIR__ . '/inc/streaming/trilhas.php';
+require __DIR__ . '/inc/streaming/mercadopago.php';
+require __DIR__ . '/inc/painel.php';
 require __DIR__ . '/inc/streaming/access.php';
 require __DIR__ . '/inc/streaming/bunny.php';
 require __DIR__ . '/inc/streaming/progress.php';

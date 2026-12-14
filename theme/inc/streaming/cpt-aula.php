@@ -66,6 +66,10 @@ function iibpr_register_aula_rest_meta() {
         '_iibpr_aula_free_preview'  => 'string',
         '_iibpr_aula_material_url'  => 'string',
         '_iibpr_aula_materiais'     => 'string',
+        '_iibpr_aula_tipo'          => 'string',
+        '_iibpr_aula_quiz'          => 'string',
+        '_iibpr_aula_aovivo_data'   => 'string',
+        '_iibpr_aula_aovivo_replay' => 'string',
     );
     foreach ( $aula_fields as $key => $type ) {
         register_post_meta( 'iibpr_aula', $key, array(

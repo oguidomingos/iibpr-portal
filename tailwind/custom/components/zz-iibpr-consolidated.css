@@ -368,3 +368,11 @@ a.btn-secondary[href*="/pesquisa"]:hover {
 	.main-navigation li a { padding-left: .5rem; padding-right: .5rem; font-size: .8125rem; }
 	.site-branding > span { display: none; }
 }
+
+/* Paginação (blog, busca, arquivos) */
+.pagination-nav, .navigation.pagination { display:flex; justify-content:center; margin-top:2.5rem; }
+.page-numbers { display:inline-flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+.nav-links { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; align-items:center; }
+a.page-numbers, span.page-numbers { min-width:2.5rem; height:2.5rem; padding:0 .9rem; display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; border:1px solid #d7e6d0; color:#2f6b30; text-decoration:none; font-weight:600; background:#fff }
+a.page-numbers:hover { background:#eef7e9 }
+span.page-numbers.current { background:#6CB350; border-color:#6CB350; color:#fff }

@@ -16,15 +16,15 @@ $text     = iibpr_get( 'iibpr_founders_text', 'Fabiane Alves Crispim e Augusto P
 	.iibpr-founders__tex{position:absolute;inset:0;z-index:0;opacity:.08;background-repeat:repeat;background-size:260px auto;}
 	.iibpr-founders__wrap{position:relative;z-index:2;display:flex;align-items:center;gap:40px;
 		max-width:1200px;margin:0 auto;padding:0 32px;min-height:520px;}
-	.iibpr-founders__cut{align-self:flex-end;height:480px;width:auto;object-fit:contain;object-position:bottom;
+	.iibpr-founders__cut{align-self:flex-end;height:480px;width:auto;object-fit:contain;object-position:bottom;display:block;
 		filter:drop-shadow(0 18px 40px rgba(0,0,0,.4));flex:0 0 auto;}
 	.iibpr-founders__body{max-width:540px;}
 	.iibpr-founders__kicker{color:#A6D16C;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;}
 	.iibpr-founders__title{font-family:"Playfair Display",ui-serif,Georgia,serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:12px 0 16px;}
 	.iibpr-founders__text{font-size:17px;line-height:1.7;color:rgba(255,255,255,.85);}
 	@media (max-width:860px){
-		.iibpr-founders__wrap{flex-direction:column;text-align:center;padding:48px 24px;gap:8px;}
-		.iibpr-founders__cut{height:360px;}
+		.iibpr-founders__wrap{flex-direction:column;text-align:center;padding:48px 24px 0;gap:8px;min-height:0;}
+		.iibpr-founders__cut{height:360px;margin-bottom:-14px;}
 		.iibpr-founders__body{max-width:100%;}
 	}
 </style>

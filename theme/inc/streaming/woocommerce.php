@@ -108,6 +108,11 @@ function iibpr_wc_apply_order_courses( $order_id, $action ) {
  * `woocommerce_order_status_completed` cobre liberação manual/admin.
  */
 function iibpr_wc_grant_access( $order_id ) {
+    // Pagamento combinado (cod): só a equipe libera, marcando "Concluído". "Processando" sozinho não basta.
+    $order = wc_get_order( $order_id );
+    if ( $order && 'cod' === $order->get_payment_method() && 'completed' !== $order->get_status() ) {
+        return;
+    }
     iibpr_wc_apply_order_courses( $order_id, 'iibpr_grant_course' );
 }
 add_action( 'woocommerce_payment_complete', 'iibpr_wc_grant_access' );

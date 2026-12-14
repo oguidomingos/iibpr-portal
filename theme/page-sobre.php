@@ -30,8 +30,8 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 					<p class="section-label section-label-text"><?php echo esc_html( iibpr_get( 'iibpr_sobre_hist_label', 'Nossa História' ) ); ?></p>
 					<h2 class="text-3xl font-extrabold text-gray-900 mt-2 section-heading"><?php echo esc_html( iibpr_get( 'iibpr_sobre_hist_title', 'De Brasília para o Mundo' ) ); ?></h2>
 					<div class="text-gray-600 text-lg leading-relaxed mt-4 space-y-4">
-						<?php $t1 = iibpr_get( 'iibpr_sobre_hist_text_1', 'O Instituto Ítalo Brasileiro de Psicomotricidade Relacional (IIBPR) nasceu em Brasília com a missão de difundir a Psicomotricidade Relacional Psicodinâmica no Brasil, unindo a tradição europeia do Prof. Dr. Mauro Vecchiato (IIPR — Itália) à prática brasileira.' ); if ( $t1 ) : ?><p class="hist-text-1"><?php echo wp_kses_post( $t1 ); ?></p><?php endif; ?>
-						<?php $t2 = iibpr_get( 'iibpr_sobre_hist_text_2', 'Há mais de duas décadas formamos profissionais de educação, saúde e desenvolvimento humano, integrando teoria, prática e supervisão. Hoje somos referência na região Centro-Oeste e levamos a abordagem para todo o país e para o exterior.' ); if ( $t2 ) : ?><p class="hist-text-2"><?php echo wp_kses_post( $t2 ); ?></p><?php endif; ?>
+						<?php $t1 = iibpr_get( 'iibpr_sobre_hist_text_1', 'O IIBPR nasce da necessidade de atender à grande demanda na área da Psicomotricidade no Brasil, principalmente no Centro-Oeste. Ele surge também da história inspiradora que a formação pessoal teve na vida dos sócios, por meio do Istituto Italiano di Psicologia della Relazione (IIPR, Itália) e do Instituto Viver de Psicomotricidade (MG).' ); if ( $t1 ) : ?><p class="hist-text-1"><?php echo wp_kses_post( $t1 ); ?></p><?php endif; ?>
+						<?php $t2 = iibpr_get( 'iibpr_sobre_hist_text_2', 'O Instituto dá vida tanto à entrega de atendimentos diversificados nas áreas da Psicologia e da Psicomotricidade quanto à formação nessas áreas.' ); if ( $t2 ) : ?><p class="hist-text-2"><?php echo wp_kses_post( $t2 ); ?></p><?php endif; ?>
 					</div>
 				</div>
 				<div>
@@ -96,9 +96,9 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 			?>
 			<?php
 			$mvv_defaults = array(
-				1 => array( 'Missão', 'Difundir a Psicomotricidade Relacional Psicodinâmica como caminho de desenvolvimento humano, formando profissionais e transformando vidas através do corpo e da relação.' ),
-				2 => array( 'Visão', 'Ser referência nacional e internacional na formação e na pesquisa em Psicomotricidade Relacional, ampliando o acesso a uma prática humana e baseada em evidências.' ),
-				3 => array( 'Valores', 'Ética, acolhimento, rigor científico e respeito à singularidade de cada pessoa — o movimento como expressão da vida em relação.' ),
+				1 => array( 'Missão', 'Desenvolver pessoas conscientes e capazes de promover o bem social, por meio da saúde gerada pelo autoconhecimento, pela autorregulação e pela integração psicocorporal.' ),
+				2 => array( 'Visão', 'Atuar em Psicomotricidade na região Centro-Oeste do Brasil, com intercâmbio de conhecimento com outras regiões e países, integrando elementos da cultura brasileira aos saberes globais, na perspectiva da intervenção psicocorporal.' ),
+				3 => array( 'Valores', 'Respeito, movimento, consciência, amor, ludicidade, alegria, visão holística, autoconhecimento, autorregulação, intercâmbio, interação, resiliência e relação.' ),
 			);
 			?>
 			<div class="grid md:grid-cols-3 gap-8">
@@ -115,7 +115,16 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 		</div>
 	</section>
 
-	<!-- Fundadores -->
+	<style>
+.iibpr-founder-card{background:linear-gradient(145deg,#f0faec 0%,#dcefd3 55%,#c9e6bd 100%);border:1px solid rgba(108,179,80,.35);position:relative}
+.iibpr-founder-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("<?php echo esc_url( $img . 'brand/texture-1.png' ); ?>");background-size:230px}
+.iibpr-founder-card>div{position:relative}
+.iibpr-founder-foto{height:380px;overflow:hidden;background:#d9d9dc}
+.iibpr-founder-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.iibpr-founder-card .text-gray-600{color:#31533a}
+.iibpr-founder-card .text-gray-400{color:#5d8062}
+</style>
+<!-- Fundadores -->
 	<section id="sobre-fundadores" class="py-20 px-4 md:px-8 bg-gray-50">
 		<div class="max-w-5xl mx-auto">
 			<div class="text-center mb-14">
@@ -143,11 +152,11 @@ $hero_bg = iibpr_get( 'iibpr_sobre_hero_bg' );
 					$f_photo = iibpr_get( "iibpr_founder_{$fi}_photo" );
 					$f_photo_defaults = array( 1 => 'fabiane2.png', 2 => 'augusto2.jpg' );
 				?>
-				<div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow">
-					<div class="h-72 overflow-hidden">
+				<div class="iibpr-founder-card rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+					<div class="iibpr-founder-foto">
 						<img src="<?php echo $f_photo ? esc_url( $f_photo ) : esc_url( $img . $f_photo_defaults[ $fi ] ); ?>"
 						     alt="<?php echo esc_attr( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?>"
-						     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position:50% 30%" loading="lazy">
+						     loading="lazy">
 					</div>
 					<div class="p-8">
 						<h3 class="text-xl font-bold text-gray-900"><?php echo esc_html( iibpr_get( "iibpr_founder_{$fi}_name", $founder_defaults[ $fi ]['name'] ) ); ?></h3>

@@ -4,26 +4,26 @@
  */
 $img_base = get_template_directory_uri() . '/images/';
 $gallery = array(
-	// Só fotos reais (sem flyers datados). A primeira é a grande (2x2). 9 itens = grade fechada em 2, 3 e 4 colunas.
-	array( 'src' => 'acao-formacao-4.jpg',  'alt' => 'Formação presencial',      'pos' => '50% 40%' ),
-	array( 'src' => 'acao-movimento-6.jpg', 'alt' => 'Vivência corporal',        'pos' => '50% 40%' ),
-	array( 'src' => 'acao-movimento-2.jpg', 'alt' => 'Brincar e movimento',      'pos' => '50% 35%' ),
-	array( 'src' => 'acao-grupo-5.jpg',     'alt' => 'Atividade em grupo',       'pos' => '50% 35%' ),
-	array( 'src' => 'acao-grupo-6.jpg',     'alt' => 'Vivência em grupo',        'pos' => '50% 35%' ),
-	array( 'src' => 'acao-movimento-5.jpg', 'alt' => 'Psicomotricidade em ação', 'pos' => '50% 30%' ),
-	array( 'src' => 'acao-movimento-4.jpg', 'alt' => 'Jogo e relação',           'pos' => '50% 40%' ),
-	array( 'src' => 'acao-grupo-1.jpg',     'alt' => 'Formação em grupo',        'pos' => '50% 30%' ),
-	array( 'src' => 'acao-grupo-2.jpg',     'alt' => 'Momento de grupo',         'pos' => '50% 30%' ),
+	// Só ações concretas (vivências, crianças brincando, grupos em atividade). Sem flyers, prints ou fotos posadas.
+	array( 'src' => 'acoes/galeria-01-vivencia-tecidos.jpg', 'alt' => 'Vivência com tecidos', 'pos' => '50% 30%' ),
+	array( 'src' => 'acoes/galeria-03-salto-criancas.jpg', 'alt' => 'Crianças em movimento', 'pos' => '50% 30%' ),
+	array( 'src' => 'acoes/galeria-02-brincar-caixas.jpg', 'alt' => 'Brincar com caixas', 'pos' => '10% 30%' ),
+	array( 'src' => 'acoes/galeria-04-hidro-grupo.jpg', 'alt' => 'Vivência em grupo na água', 'pos' => '50% 40%' ),
+	array( 'src' => 'acoes/galeria-05-roda-vivencia.jpg', 'alt' => 'Roda de vivência', 'pos' => '50% 30%' ),
+	array( 'src' => 'acoes/galeria-06-grupo-chao.jpg', 'alt' => 'Grupo em atividade', 'pos' => '50% 30%' ),
+	array( 'src' => 'acoes/galeria-07-crianca-equilibrio.jpg', 'alt' => 'Equilíbrio e coordenação', 'pos' => '50% 30%' ),
+	array( 'src' => 'acoes/galeria-09-plateia-ativa.jpg', 'alt' => 'Participantes em atividade', 'pos' => '10% 30%' ),
+	array( 'src' => 'acoes/galeria-08-seminario-mesa.jpg', 'alt' => 'Debate no seminário', 'pos' => '50% 30%' ),
 );
 ?>
 <style>
-	/* 9 fotos = grade fechada: 4 colunas (1 grande 2x2 + 8 = 4x3), 2 colunas no mobile (grande ocupa a linha) */
-	.iibpr-gal{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:12px}
-	.iibpr-gal__item{aspect-ratio:1/1}
-	.iibpr-gal__item img{width:100%;height:100%;object-fit:cover;display:block}
+	/* Grade fechada de 9 fotos: a primeira é grande (2x2). Sem depender de classes do Tailwind. */
+	.iibpr-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+	.iibpr-gal__item{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1/1;min-width:0}
+	.iibpr-gal__item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 	.iibpr-gal__item--big{grid-column:span 2;grid-row:span 2}
-	@media (min-width:1024px){.iibpr-gal{grid-template-columns:repeat(4,1fr)}}
-	@media (min-width:640px) and (max-width:1023px){.iibpr-gal{grid-template-columns:repeat(3,1fr)}.iibpr-gal__item--big{grid-column:span 3;grid-row:span 1;aspect-ratio:16/9}}
+	@media (min-width:640px) and (max-width:1023px){.iibpr-gal{grid-template-columns:repeat(3,minmax(0,1fr))}.iibpr-gal__item--big{grid-column:span 3;grid-row:span 1;aspect-ratio:16/9}}
+	@media (min-width:1024px){.iibpr-gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <section class="py-20 px-4 md:px-8 bg-gray-50">
 	<div class="max-w-6xl mx-auto">

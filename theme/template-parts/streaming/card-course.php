@@ -16,6 +16,9 @@ $link = get_permalink( $curso_id );
 ?>
 <a href="<?php echo esc_url( $link ); ?>" class="iibpr-card group relative shrink-0 w-40 sm:w-48 md:w-56 snap-start no-underline">
     <div class="iibpr-card-frame relative aspect-[3/4] rounded-xl overflow-hidden bg-neutral-800 transition-transform duration-300 group-hover:scale-[1.045] group-hover:-translate-y-0.5 shadow-lg">
+        <?php if ( ! $thumb && function_exists( 'iibpr_capa_args' ) ) : ?>
+            <div class="absolute inset-0"><?php get_template_part( 'template-parts/course-cover', null, iibpr_capa_args( $curso_id, array( 'show_title' => false ) ) ); ?></div>
+        <?php endif; ?>
         <?php if ( $thumb ) : ?>
             <img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $curso_id ) ); ?>" loading="lazy" class="w-full h-full object-cover">
         <?php endif; ?>

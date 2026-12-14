@@ -62,15 +62,11 @@ if ( $schedule ) {
 
 <main id="main" class="site-main">
 
-	<!-- Hero -->
-	<?php
-	$hero_bg = $img . 'mauro-palestra2.png';
-	if ( has_post_thumbnail() ) {
-		$hero_bg = get_the_post_thumbnail_url( $pid, 'large' );
-	}
-	?>
+	<!-- Hero (identidade da marca; a foto do evento aparece na galeria abaixo, sem texto de fundo) -->
+	<?php $capas_url = get_template_directory_uri() . '/images/capas/'; ?>
 	<section class="py-24 px-4 md:px-8 text-white -mt-[72px] pt-[120px] pb-16 relative overflow-hidden"
-	         style="background-image: linear-gradient(135deg, rgba(64,72,86,0.88) 0%, rgba(58,90,42,0.82) 100%), url('<?php echo esc_url( $hero_bg ); ?>'); background-size: cover; background-position: center;">
+	         style="background:#14602b url('<?php echo esc_url( $capas_url . 'hero-gradiente.jpg' ); ?>') center/cover;">
+		<div class="absolute inset-0" style="opacity:.4;background:url('<?php echo esc_url( $capas_url . 'hero-padrao.webp' ); ?>') center/cover" aria-hidden="true"></div>
 		<div class="max-w-5xl mx-auto relative z-10">
 
 			<!-- Breadcrumb -->
@@ -143,6 +139,22 @@ if ( $schedule ) {
 					<?php if ( get_the_content() ) : ?>
 					<div class="prose prose-lg max-w-none prose-headings:text-gray-900 prose-a:text-iibpr-green">
 						<?php the_content(); ?>
+					</div>
+					<?php endif; ?>
+
+					<!-- Galeria de fotos do evento -->
+					<?php
+					$gal_ids = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $pid, '_iibpr_event_gallery', true ) ) ) );
+					if ( $gal_ids ) : ?>
+					<div>
+						<h2 class="text-2xl font-bold text-gray-900 mb-6">Fotos do evento</h2>
+						<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+							<?php foreach ( $gal_ids as $gid ) : ?>
+							<a href="<?php echo esc_url( wp_get_attachment_url( $gid ) ); ?>" class="block rounded-xl overflow-hidden aspect-square no-underline" target="_blank" rel="noopener">
+								<?php echo wp_get_attachment_image( $gid, 'medium_large', false, array( 'class' => 'w-full h-full object-cover', 'loading' => 'lazy', 'style' => 'object-position:50% 30%' ) ); ?>
+							</a>
+							<?php endforeach; ?>
+						</div>
 					</div>
 					<?php endif; ?>
 
